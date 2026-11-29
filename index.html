@@ -3,13 +3,13 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>NeverFap: quit porn with a private streak tracker</title>
+    <title>NeverFap: quit porn</title>
     <!-- Basic SEO -->
     <meta name="title" content="NeverFap: quit porn with a private streak tracker">
     <meta name="description" content="A minimal, private tool to help quit porn. Grow your flame with time, reset when needed, and keep a private diary.">
 
     <!-- Open Graph -->
-    <meta property="og:title" content="NeverFap">
+    <meta property="og:title" content="NeverFap: quit porn">
     <meta property="og:description" content="Grow your flame by staying clean. Reset if you fail. Private diary. Calm control over time.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://neverfap.tommfr38.com/">
@@ -17,7 +17,7 @@
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="NeverFap">
+    <meta name="twitter:title" content="NeverFap: quit porn">
     <meta name="twitter:description" content="A private streak-based tracker for quitting porn. Minimal. Persistent. Yours.">
     <meta name="twitter:image" content="https://neverfap.tommfr38.com/og-image.png">
 
@@ -57,7 +57,7 @@
     <script src="./config.js?v=2"></script>
 
     <!-- i18n: EN / DE / ES / FR / HU. Must load before app.js. -->
-    <script src="./i18n.js?v=6"></script>
+    <script src="./i18n.js?v=8"></script>
 
     <!-- maintenance mode redirect -->
     <script src="./maintenance-check.js?v=4"></script>
@@ -108,83 +108,11 @@
         animation: confettiFall 1.1s ease-out forwards;
       }
     </style>
-    <link rel="stylesheet" href="./site.css?v=1" />
+    <link rel="stylesheet" href="./site.css?v=3" />
     <script src="./site.js?v=1" defer></script>
   </head>
 
   <body class="min-h-screen text-white antialiased">
-
-<!-- Loading Screen -->
-<div id="loadingScreen" class="fixed inset-0 z-[9999] flex flex-col items-center justify-center overflow-hidden">
-  <div class="absolute inset-0 bg-gradient-to-b from-[#140802] via-[#0f0602] to-[#060301]"></div>
-  <div class="absolute inset-0 bg-gradient-to-t from-orange-500/10 via-transparent to-transparent"></div>
-  <div
-    class="absolute inset-0 opacity-[0.06]"
-    style="background-image:url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22100%22 height=%22100%22><filter id=%22n%22><feTurbulence type=%22fractalNoise%22 baseFrequency=%220.8%22 numOctaves=%224%22/></filter><rect width=%22100%22 height=%22100%22 filter=%22url(%23n)%22 opacity=%220.4%22/></svg>');"
-  ></div>
-
-  <div class="relative z-10 flex flex-col items-center gap-5 text-center px-4">
-    <svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg" class="h-20 w-20 flame-flicker" style="filter:drop-shadow(0 0 18px rgba(251,146,60,0.5))">
-      <defs>
-        <linearGradient id="lgOuter" x1="40" y1="76" x2="40" y2="4" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stop-color="#dc2626"/>
-          <stop offset="100%" stop-color="#f97316"/>
-        </linearGradient>
-        <linearGradient id="lgInner" x1="40" y1="66" x2="40" y2="12" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stop-color="#f97316"/>
-          <stop offset="100%" stop-color="#fde047"/>
-        </linearGradient>
-      </defs>
-      <path d="M40,76 C20,68 8,52 14,34 C18,20 26,10 40,4 C54,10 62,20 66,34 C72,52 60,68 40,76Z" fill="url(#lgOuter)"/>
-      <path d="M40,66 C28,60 22,48 26,36 C30,26 36,18 40,12 C44,18 50,26 54,36 C58,48 52,60 40,66Z" fill="url(#lgInner)" opacity="0.75"/>
-    </svg>
-
-    <div>
-      <h1 class="text-3xl font-bold tracking-tight text-white">NeverFap</h1>
-      <p data-i18n="load.init" class="mt-1 text-xs tracking-[0.3em] uppercase text-white/40">Initializing system</p>
-    </div>
-
-    <div class="w-56 h-px bg-white/10 overflow-hidden rounded-full">
-      <div id="loadingBar" class="h-full bg-orange-400/80 rounded-full" style="width:0%;transition:none"></div>
-    </div>
-
-    <div class="mt-2 min-h-[4rem] w-full max-w-xs">
-      <div id="loadingTip" class="transition-opacity duration-500" style="opacity:0">
-        <p class="text-[10px] font-semibold uppercase tracking-[0.25em] text-orange-300/70">
-          <span id="loadingTipLabel"></span>
-        </p>
-        <p id="loadingTipText" class="mt-1.5 text-sm leading-snug text-white/60"></p>
-      </div>
-    </div>
-
-    <button id="btnSkipLoad" type="button"
-      data-i18n="load.skip"
-      class="rounded-xl border border-white/10 bg-white/5 px-4 py-2 text-xs font-semibold text-white/50 transition hover:bg-white/10 hover:text-white/80 active:scale-[0.97]">
-      Skip
-    </button>
-  </div>
-
-  <div class="absolute bottom-8 left-0 right-0 text-center space-y-1">
-    <p id="processorText" class="text-xs font-mono text-white/35 tracking-wider">Loading Alpha Processors 0/84</p>
-  </div>
-</div>
-
-<!-- Crash screen (1-in-100 gag on startup) -->
-<div id="crashScreen" class="fixed inset-0 z-[10000] hidden flex-col items-center justify-center px-6 text-center">
-  <div class="absolute inset-0 bg-[#060301]"></div>
-  <div class="relative z-10 flex flex-col items-center gap-5">
-    <div class="text-5xl">💀</div>
-    <div>
-      <h2 data-i18n="crash.title" class="text-2xl font-bold tracking-tight text-white">NeverFap has crashed.</h2>
-      <p data-i18n="crash.sub" class="mt-2 text-sm text-white/50">Please reload.</p>
-    </div>
-    <button id="btnCrashReload" type="button"
-      data-i18n="crash.reload"
-      class="rounded-2xl bg-orange-500/80 px-6 py-3 text-sm font-extrabold shadow-glowWarm transition hover:bg-orange-500 active:scale-[0.98]">
-      Reload
-    </button>
-  </div>
-</div>
 
 <!-- Background -->
 <div class="fixed inset-0 -z-10">
@@ -273,10 +201,15 @@
       <section id="viewAuth" class="mt-10">
         <div class="rounded-3xl border border-white/10 bg-white/5 p-6 shadow-glow backdrop-blur">
           <div class="flex flex-col gap-2">
-            <h2 data-i18n="auth.title" class="text-xl font-semibold">Log in</h2>
+            <h2 id="authTitle" data-i18n="auth.title" class="text-xl font-semibold">Log in</h2>
             <p data-i18n="auth.sub" class="text-sm text-white/60">
               Your data is secured.
             </p>
+          </div>
+
+          <div class="nfx-tabs" role="tablist">
+            <button id="tabLogin" type="button" role="tab" aria-selected="true" aria-controls="viewAuth" data-i18n="auth.login">Log in</button>
+            <button id="tabSignup" type="button" role="tab" aria-selected="false" aria-controls="viewAuth" data-i18n="auth.tabSignup">Create account</button>
           </div>
 
           <div class="mt-6 grid gap-4 md:grid-cols-2">
@@ -295,23 +228,27 @@
             </label>
           </div>
 
-          <div class="nfx-consent">
-            <p data-i18n="signup.lead">New here? Tick both to sign up:</p>
-            <label><input id="consentTerms" type="checkbox" /><span data-i18n-html="signup.terms">I'm 18 or older and I agree to the <a href="/terms.html" target="_blank">Terms</a> and <a href="/privacy.html" target="_blank">Privacy Policy</a>.</span></label>
-            <label><input id="consentData" type="checkbox" /><span data-i18n="signup.data">I explicitly consent to NeverFap storing my streak data and diary, which can reveal information about my sex life and health.</span></label>
+          <div id="consentWrap" class="nfx-collapse" aria-hidden="true" inert>
+            <div class="nfx-collapse__inner">
+              <div class="nfx-consent">
+                <p data-i18n="signup.lead">New here? Tick both to sign up:</p>
+                <label><input id="consentTerms" type="checkbox" /><span data-i18n-html="signup.terms">I'm 18 or older and I agree to the <a href="/terms.html" target="_blank">Terms</a> and <a href="/privacy.html" target="_blank">Privacy Policy</a>.</span></label>
+                <label><input id="consentData" type="checkbox" /><span data-i18n="signup.data">I explicitly consent to NeverFap storing my streak data and diary, which can reveal information about my sex life and health.</span></label>
+              </div>
+            </div>
           </div>
 
           <p id="authError" role="alert" class="nfx-form-error" hidden></p>
 
           <div class="mt-6 flex flex-wrap gap-3">
             <button id="btnLogin" data-i18n="auth.login"
-              class="rounded-2xl bg-orange-500/80 px-5 py-3 text-sm font-bold shadow-glowWarm transition hover:bg-orange-500 active:scale-[0.98]">
+              class="w-full rounded-2xl bg-orange-500/80 px-5 py-3 text-sm font-bold shadow-glowWarm transition hover:bg-orange-500 active:scale-[0.98]">
               Log in
             </button>
 
-            <button id="btnSignup" data-i18n="auth.signup"
-              class="rounded-2xl border border-white/10 bg-white/5 px-5 py-3 text-sm font-bold text-white/90 shadow-glow transition hover:bg-white/10 active:scale-[0.98]">
-              Sign up
+            <button id="btnSignup" data-i18n="auth.tabSignup" hidden
+              class="w-full rounded-2xl bg-orange-500/80 px-5 py-3 text-sm font-bold shadow-glowWarm transition hover:bg-orange-500 active:scale-[0.98]">
+              Create account
             </button>
 
             <a href="./delete.html" data-i18n="auth.delete"
@@ -339,7 +276,7 @@
 
       <!-- APP DASHBOARD -->
       <section id="viewApp" class="mt-10 hidden">
-        <div class="grid gap-6 md:grid-cols-2">
+      <div class="grid gap-6 md:grid-cols-2">
           <!-- Flame card -->
           <div class="rounded-3xl border border-white/10 bg-white/5 p-6 shadow-glowWarm backdrop-blur">
             <div class="flex items-start justify-between gap-4">
@@ -791,97 +728,7 @@
       </footer>
     </main>
 
-    <script>
-    (function () {
-      var duration = 5000 + Math.random() * 2000; // 5–7 s
-      var start = performance.now();
-      var total = 84;
-      var last = -1;
-      var procEl = document.getElementById('processorText');
-      var barEl  = document.getElementById('loadingBar');
-      var screen = document.getElementById('loadingScreen');
-
-      var crashScreen = document.getElementById('crashScreen');
-      var skipBtn     = document.getElementById('btnSkipLoad');
-      var finished    = false;
-
-      // 1-in-20 gag, only ever reachable by pressing Skip (see finish()).
-      var willCrash = Math.floor(Math.random() * 20) === 0;
-
-      // Tips — one of these three is picked per startup. Text comes from i18n.js.
-      var t = (window.NF_I18N && window.NF_I18N.t) || function (k) { return k; };
-      var tips = [
-        { label: t('load.tip1.label'), text: t('load.tip1.text') },
-        { label: t('load.tip2.label'), text: t('load.tip2.text') },
-        { label: t('load.tip3.label'), text: t('load.tip3.text') }
-      ];
-
-      var tipBox   = document.getElementById('loadingTip');
-      var tipLabel = document.getElementById('loadingTipLabel');
-      var tipText  = document.getElementById('loadingTipText');
-
-      // One random tip per startup.
-      if (tipBox && tipLabel && tipText) {
-        var tip = tips[Math.floor(Math.random() * tips.length)];
-        tipLabel.textContent = tip.label;
-        tipText.textContent  = tip.text;
-        setTimeout(function () { tipBox.style.opacity = '1'; }, 400);
-      }
-
-      function tick(now) {
-        var elapsed  = now - start;
-        var progress = Math.min(elapsed / duration, 1);
-        var eased    = 1 - Math.pow(1 - progress, 1.6); // ease-out
-        var count    = Math.floor(eased * total);
-
-        if (count !== last) {
-          last = count;
-          if (procEl) procEl.textContent = t('load.processors', { n: count });
-          if (barEl)  barEl.style.width  = (count / total * 100) + '%';
-        }
-
-        if (progress < 1) {
-          requestAnimationFrame(tick);
-        } else {
-          finish(false);
-        }
-      }
-
-      function showCrash() {
-        if (screen && screen.parentNode) screen.parentNode.removeChild(screen);
-        if (!crashScreen) return;
-        crashScreen.classList.remove('hidden');
-        crashScreen.classList.add('flex');
-      }
-
-      // viaSkip: the crash gag only fires when the user skipped. Letting the
-      // loader run to the end always loads the app normally.
-      function finish(viaSkip) {
-        if (finished) return;
-        finished = true;
-
-        if (procEl) procEl.textContent = t('load.processors', { n: total });
-        if (barEl)  barEl.style.width  = '100%';
-
-        setTimeout(function () {
-          if (willCrash && viaSkip === true) return showCrash();
-          if (!screen) return;
-          screen.style.transition = 'opacity 0.55s ease';
-          screen.style.opacity    = '0';
-          setTimeout(function () { if (screen && screen.parentNode) screen.parentNode.removeChild(screen); }, 600);
-        }, 350);
-      }
-
-      // Pass true explicitly — the raw handler would hand finish() a click Event.
-      if (skipBtn) skipBtn.addEventListener('click', function () { finish(true); });
-
-      var crashReload = document.getElementById('btnCrashReload');
-      if (crashReload) crashReload.addEventListener('click', function () { window.location.reload(); });
-
-      requestAnimationFrame(tick);
-    })();
-    </script>
-    <!-- ===================== CLAWD 🦀 ===================== -->
+        <!-- ===================== CLAWD 🦀 ===================== -->
     <style>
       /* walk right facing right, then walk back facing left */
       @keyframes clawdWalk {
@@ -1006,6 +853,6 @@
         });
       })();
     </script>
-    <script src="./app.js?v=7"></script>
+    <script src="./app.js?v=10"></script>
   </body>
 </html>

@@ -17,13 +17,13 @@
     <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
     <link rel="manifest" href="./site.webmanifest" />
-    <link rel="stylesheet" href="./site.css?v=1" />
+    <link rel="stylesheet" href="./site.css?v=4" />
 
     <!-- No maintenance-check.js: this page stays reachable during maintenance
          and has no v2/ twin to swap to. -->
     <script src="./config.js"></script>
-    <script src="./v2/i18n.js?v=7"></script>
-    <script src="./site.js?v=1" defer></script>
+    <script src="./v2/i18n.js?v=10"></script>
+    <script src="./site.js?v=2" defer></script>
   </head>
 
   <body class="nfx-page">
@@ -33,9 +33,16 @@
         NeverFap
       </a>
 
-      <article class="nfx-prose">
+      <div class="nfx-lang-bar"><div data-nf-lang data-nf-lang-class="nfx-select"></div></div>
+
+      <div id="nfxTranslationNote" class="nfx-box" role="note" hidden>
+        <p data-i18n="legal.warn">This page is a translation of the English original. It was not written by a licensed translator and may contain mistakes. If the translation and the English version differ, the English version applies.</p>
+        <p><button type="button" class="nfx-btn" id="nfxToggleEn" data-i18n="legal.showEn">Read the English version</button></p>
+      </div>
+
+      <article class="nfx-prose" lang="en" data-legal-lang="en">
         <h1>Privacy Policy</h1>
-        <p class="nfx-updated">Last updated: November 1, 2026</p>
+        <p class="nfx-updated">Last updated: November 29, 2026</p>
 
         <div class="nfx-box">
           <p><strong>The short version</strong></p>
@@ -61,7 +68,7 @@
         <ul>
           <li>Streak data: when your current streak started, how many resets you've logged, your best flame stage and your achievements. The app saves this automatically every few seconds while you're logged in.</li>
           <li>Diary entries: the text you write and when you wrote it.</li>
-          <li>A 6-digit code linked to your account, used to confirm deletion requests.</li>
+          <li>A 6-digit code linked to your account. We show it to you only when you ask to delete your account immediately, and you have to type it in to confirm.</li>
         </ul>
         <p><strong>When you contact us</strong></p>
         <ul>
@@ -90,7 +97,7 @@
             <tbody>
               <tr><td>Running your account</td><td>Email, password hash, account timestamps</td><td>Contract, Art. 6(1)(b)</td></tr>
               <tr><td>Saving your streak and diary</td><td>Streak data, diary entries</td><td>Explicit consent, Art. 6(1)(a) and 9(2)(a)</td></tr>
-              <tr><td>Handling deletion, bug and help requests</td><td>Email, your message, deletion code</td><td>Contract, Art. 6(1)(b); legal obligation for rights requests, Art. 6(1)(c)</td></tr>
+              <tr><td>Handling deletion, bug and help requests</td><td>Email, your message</td><td>Contract, Art. 6(1)(b); legal obligation for rights requests, Art. 6(1)(c)</td></tr>
               <tr><td>Keeping the site secure and available</td><td>IP address, request logs</td><td>Legitimate interests in protecting the service, Art. 6(1)(f)</td></tr>
               <tr><td>Anonymous page counts</td><td>Page path, language, referring domain, date</td><td>Consent, Art. 6(1)(a)</td></tr>
             </tbody>
@@ -98,7 +105,7 @@
         </div>
         <p>We don't use your data for automated decisions about you, profiling or advertising.</p>
 
-        <h2 id="access">5. Who can access your data</h2>
+        <h2 data-anchor="access" id="access">5. Who can access your data</h2>
         <p><strong>Other users:</strong> never. Database rules limit each account to its own streak and diary.</p>
         <p><strong>Us:</strong> your diary is stored as readable text in the database, encrypted while travelling to it and while stored on disk by our host, but <strong>not end-to-end encrypted</strong>. Anyone with full database access could technically read it. That means the operator and, in principle, the hosting provider. Our admin tools show your email, streak statistics and how many diary entries you have, but not what they say. We don't read your diary unless the law requires it or you ask us to because of a problem with your account.</p>
         <p><strong>Service providers</strong> that help run the site:</p>
@@ -125,7 +132,7 @@
         <h2>7. How long we keep it</h2>
         <ul>
           <li><strong>Account, streak and diary:</strong> until you delete them or your account. We don't currently delete inactive accounts automatically.</li>
-          <li><strong>Deleted data:</strong> a diary entry you delete is removed straight away. Account deletion is completed within 30 days of a verified request. Copies in provider backups can last up to about 30 more days.</li>
+          <li><strong>Deleted data:</strong> a diary entry you delete is removed straight away. When you delete your account it is marked for deletion and permanently removed automatically 30 days later. During those 30 days you can log in to cancel the deletion, or to delete the account immediately. A deletion you confirm immediately takes effect straight away and can't be undone. Copies in provider backups can last up to about 30 more days.</li>
           <li><strong>Emails to us:</strong> until the matter is resolved, then deleted within 12 months.</li>
           <li><strong>Provider logs:</strong> short-term, as set by each provider.</li>
           <li><strong>Anonymous page counts:</strong> kept as statistics, since they can't identify anyone.</li>
@@ -133,10 +140,10 @@
 
         <h2>8. Your rights and how to delete your account</h2>
         <p>Under the GDPR you can ask to access, correct, delete, restrict or export your data, and object to processing based on legitimate interests. You can withdraw consent at any time. Email <a href="mailto:neverfap@tommfr38.com">neverfap@tommfr38.com</a> from your account's address and we'll answer within one month.</p>
-        <p><strong>To delete your account:</strong> go to <a href="./delete.html">Delete my account</a>, confirm your login, and email us the 6-digit code it shows. This removes your account, streak data and diary.</p>
+        <p><strong>To delete your account:</strong> go to <a href="./delete.html">Delete my account</a> and confirm your login. Your account, streak data and diary are then permanently deleted after a 30-day waiting period. If you log in during that time, we show you when the deletion will happen and you can either cancel it (&ldquo;Cancel account deletion&rdquo;) or delete everything straight away (&ldquo;Delete my account now&rdquo;). The immediate option asks you to type your 6-digit code by hand and to confirm that you will lose your account forever, then removes your account, streak data and diary permanently. You can also email us from your account's address and ask us to delete it sooner.</p>
         <p><strong>To complain:</strong> you can contact the data protection authority where you live. In Hungary that's the Nemzeti Adatvédelmi és Információszabadság Hatóság (NAIH), <a href="https://naih.hu">naih.hu</a>.</p>
 
-        <h2 id="cookies">9. Cookies and browser storage</h2>
+        <h2 data-anchor="cookies" id="cookies">9. Cookies and browser storage</h2>
         <p>NeverFap sets no cookies of its own. It uses your browser's local storage for the following:</p>
         <div class="nfx-table">
           <table>
@@ -164,6 +171,538 @@
 
         <h2>12. Changes</h2>
         <p>If we change this policy, we'll update the date at the top. For significant changes we'll also tell you in the app before they take effect.</p>
+      </article>
+
+      <article class="nfx-prose" lang="de" data-legal-lang="de" hidden>
+        <h1>Datenschutzerklärung</h1>
+        <p class="nfx-updated">Zuletzt aktualisiert: 29. November 2026</p>
+
+        <div class="nfx-box">
+          <p><strong>Die Kurzfassung</strong></p>
+          <ul>
+            <li>Wir speichern deine E-Mail-Adresse, deine Seriendaten und dein Tagebuch, damit die App funktioniert. Die Daten liegen in der EU (Frankfurt).</li>
+            <li>Andere Nutzer können nichts davon sehen. <strong>Es ist nicht Ende-zu-Ende-verschlüsselt</strong>, daher können die Betreiber der Datenbank technisch darauf zugreifen. Bitte lies, <a href="#access">wer auf deine Daten zugreifen kann</a>.</li>
+            <li>Wir zeigen keine Werbung, verkaufen deine Daten nicht und setzen keine Tracking-Cookies ein. Anonyme Seitenaufrufzählungen laufen nur, wenn du sie erlaubst.</li>
+            <li>Du kannst Tagebucheinträge jederzeit löschen, und dein ganzes Konto auf Wunsch.</li>
+          </ul>
+        </div>
+
+        <h2>1. Wer wir sind</h2>
+        <p>NeverFap (neverfap.tommfr38.com) wird von Tomm mit Sitz in Ungarn betrieben, der für diesen Dienst Verantwortlicher im Sinne der Datenschutzvorschriften ist. Kontakt für alles in dieser Erklärung: <a href="mailto:neverfap@tommfr38.com">neverfap@tommfr38.com</a>.</p>
+
+        <h2>2. Was wir erheben</h2>
+        <p><strong>Wenn du ein Konto erstellst</strong></p>
+        <ul>
+          <li>Deine E-Mail-Adresse.</li>
+          <li>Dein Passwort, nur als sicherer Hash gespeichert. Wir können es nicht lesen.</li>
+          <li>Zeitstempel zum Konto, etwa wann du dich registriert und zuletzt angemeldet hast.</li>
+        </ul>
+        <p><strong>Wenn du die App nutzt</strong></p>
+        <ul>
+          <li>Seriendaten: wann deine aktuelle Serie begonnen hat, wie viele Rückfälle du eingetragen hast, deine beste Flammenstufe und deine Erfolge. Die App speichert das automatisch alle paar Sekunden, solange du angemeldet bist.</li>
+          <li>Tagebucheinträge: der Text, den du schreibst, und wann du ihn geschrieben hast.</li>
+          <li>Ein 6-stelliger Code, der mit deinem Konto verknüpft ist. Wir zeigen ihn dir nur, wenn du dein Konto sofort löschen möchtest, und du musst ihn zur Bestätigung eintippen.</li>
+        </ul>
+        <p><strong>Wenn du uns kontaktierst</strong></p>
+        <ul>
+          <li>Deine E-Mail-Adresse und alles, was du schreibst, zum Beispiel in einer Fehlermeldung oder einer Anfrage zur Passworthilfe.</li>
+        </ul>
+        <p><strong>Automatisch bei jedem Besuch</strong></p>
+        <ul>
+          <li>Deine IP-Adresse, Browserangaben und die angeforderte Seite. Das gelangt beim normalen Laden einer Website zu den Anbietern in Abschnitt 5 und erscheint in deren kurzlebigen Protokollen.</li>
+        </ul>
+        <p><strong>Nur wenn du es erlaubst</strong></p>
+        <ul>
+          <li>Eine anonyme Seitenaufrufzählung: der Seitenpfad, deine Spracheinstellung, die Domain der Website, über die du hergekommen bist, und das Datum. Sie enthält keine IP-Adresse, keine Nutzer-ID und keine genaue Uhrzeit, daher können wir sie nicht mit dir verbinden.</li>
+        </ul>
+        <p>Wir fragen nicht nach deinem Namen, Standort, deinen Kontakten oder Zahlungsdaten. Nichts, was du eingibst, geht an einen KI-Dienst.</p>
+
+        <h2>3. Deine Serie und dein Tagebuch sind sensibel</h2>
+        <p>Weil es bei NeverFap darum geht, mit Pornografie aufzuhören, können deine Seriendaten und dein Tagebuch Informationen über dein Sexualleben und deine Gesundheit offenbaren. Das EU-Recht stuft das als besondere Kategorie von Daten ein (DSGVO Artikel 9). Deshalb verarbeiten wir sie nur mit deiner <strong>ausdrücklichen Einwilligung</strong>, die du bei der Registrierung gibst.</p>
+        <p>Du kannst diese Einwilligung jederzeit widerrufen, indem du dein Konto löschst (Abschnitt 8). Ohne diese Daten können wir den Dienst nicht betreiben, ein Widerruf beendet also das Konto. Ein Widerruf berührt nicht, was vorher rechtmäßig geschehen ist.</p>
+
+        <h2>4. Wozu wir die Daten verwenden</h2>
+        <div class="nfx-table">
+          <table>
+            <thead>
+              <tr><th>Zweck</th><th>Daten</th><th>Rechtsgrundlage (DSGVO)</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Dein Konto betreiben</td><td>E-Mail, Passwort-Hash, Zeitstempel zum Konto</td><td>Vertrag, Art. 6 Abs. 1 lit. b</td></tr>
+              <tr><td>Deine Serie und dein Tagebuch speichern</td><td>Seriendaten, Tagebucheinträge</td><td>Ausdrückliche Einwilligung, Art. 6 Abs. 1 lit. a und Art. 9 Abs. 2 lit. a</td></tr>
+              <tr><td>Löschungs-, Fehler- und Hilfeanfragen bearbeiten</td><td>E-Mail, deine Nachricht</td><td>Vertrag, Art. 6 Abs. 1 lit. b; rechtliche Verpflichtung bei Betroffenenrechten, Art. 6 Abs. 1 lit. c</td></tr>
+              <tr><td>Die Website sicher und verfügbar halten</td><td>IP-Adresse, Anfrageprotokolle</td><td>Berechtigte Interessen am Schutz des Dienstes, Art. 6 Abs. 1 lit. f</td></tr>
+              <tr><td>Anonyme Seitenaufrufzählungen</td><td>Seitenpfad, Sprache, verweisende Domain, Datum</td><td>Einwilligung, Art. 6 Abs. 1 lit. a</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Wir nutzen deine Daten nicht für automatisierte Entscheidungen über dich, für Profiling oder Werbung.</p>
+
+        <h2 data-anchor="access">5. Wer auf deine Daten zugreifen kann</h2>
+        <p><strong>Andere Nutzer:</strong> niemals. Datenbankregeln beschränken jedes Konto auf seine eigene Serie und sein eigenes Tagebuch.</p>
+        <p><strong>Wir:</strong> dein Tagebuch liegt als lesbarer Text in der Datenbank. Es ist auf dem Weg dorthin und auf der Festplatte unseres Hosters verschlüsselt, aber <strong>nicht Ende-zu-Ende-verschlüsselt</strong>. Wer vollen Datenbankzugriff hat, könnte es technisch lesen. Das sind der Betreiber und im Prinzip der Hosting-Anbieter. Unsere Admin-Werkzeuge zeigen deine E-Mail, Serienstatistiken und wie viele Tagebucheinträge du hast, aber nicht, was darin steht. Wir lesen dein Tagebuch nicht, es sei denn, das Gesetz verlangt es oder du bittest uns wegen eines Problems mit deinem Konto darum.</p>
+        <p><strong>Dienstleister</strong>, die beim Betrieb der Website helfen:</p>
+        <div class="nfx-table">
+          <table>
+            <thead>
+              <tr><th>Anbieter</th><th>Aufgabe</th><th>Was verarbeitet wird</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Supabase</td><td>Datenbank, Anmeldung und Konto-E-Mails</td><td>Alle Konto-, Serien- und Tagebuchdaten, gespeichert in Frankfurt (AWS eu-central-1); IP-Adresse in Protokollen</td></tr>
+              <tr><td>GitHub Pages</td><td>Website-Hosting</td><td>IP-Adresse und Anfragedetails</td></tr>
+              <tr><td>Cloudflare</td><td>Netzwerk, Sicherheit und Domain</td><td>IP-Adresse und Anfragedetails</td></tr>
+              <tr><td>Tailwind CDN, jsDelivr</td><td>Code-Bibliotheken auf den App-Seiten</td><td>IP-Adresse und Browserangaben</td></tr>
+              <tr><td>Unser E-Mail-Anbieter</td><td>Empfang von Nachrichten an unsere Adresse</td><td>Deine E-Mail und Nachricht</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Diese Datenschutzerklärung und die Nutzungsbedingungen werden, abgesehen von den oben genannten Netzwerkanbietern, nur von unserer eigenen Website geladen.</p>
+        <p>Wir verkaufen deine Daten nicht und geben sie nicht für Werbung weiter. Wir würden sie nur offenlegen, wenn das Gesetz es verlangt oder um Menschen oder den Dienst vor ernstem Schaden zu schützen.</p>
+
+        <h2>6. Internationale Übermittlungen</h2>
+        <p>Deine Konto-, Serien- und Tagebuchdaten werden in der EU gespeichert. Einige der oben genannten Anbieter haben ihren Sitz in den Vereinigten Staaten oder verarbeiten Anfragedaten möglicherweise dort. In diesem Fall stützen wir uns auf die Zertifizierung des Anbieters nach dem EU-US Data Privacy Framework oder auf die Standardvertragsklauseln der Europäischen Kommission.</p>
+
+        <h2>7. Wie lange wir die Daten aufbewahren</h2>
+        <ul>
+          <li><strong>Konto, Serie und Tagebuch:</strong> bis du sie oder dein Konto löschst. Inaktive Konten löschen wir derzeit nicht automatisch.</li>
+          <li><strong>Gelöschte Daten:</strong> ein Tagebucheintrag, den du löschst, wird sofort entfernt. Wenn du dein Konto löschst, wird es zur Löschung vorgemerkt und 30 Tage später automatisch endgültig entfernt. In diesen 30 Tagen kannst du dich anmelden, um die Löschung abzubrechen oder das Konto sofort zu löschen. Eine Löschung, die du sofort bestätigst, wirkt unmittelbar und lässt sich nicht rückgängig machen. Kopien in Backups der Anbieter können noch bis zu etwa 30 Tage länger bestehen.</li>
+          <li><strong>E-Mails an uns:</strong> bis die Angelegenheit geklärt ist, danach Löschung innerhalb von 12 Monaten.</li>
+          <li><strong>Protokolle der Anbieter:</strong> kurzfristig, wie vom jeweiligen Anbieter festgelegt.</li>
+          <li><strong>Anonyme Seitenaufrufzählungen:</strong> werden als Statistik aufbewahrt, da sie niemanden identifizieren können.</li>
+        </ul>
+
+        <h2>8. Deine Rechte und wie du dein Konto löschst</h2>
+        <p>Nach der DSGVO kannst du Auskunft, Berichtigung, Löschung, Einschränkung oder Übertragung deiner Daten verlangen und der Verarbeitung auf Grundlage berechtigter Interessen widersprechen. Du kannst deine Einwilligung jederzeit widerrufen. Schreib von der Adresse deines Kontos an <a href="mailto:neverfap@tommfr38.com">neverfap@tommfr38.com</a>, wir antworten innerhalb eines Monats.</p>
+        <p><strong>So löschst du dein Konto:</strong> gehe zu <a href="./delete.html">Mein Konto löschen</a> und bestätige deine Anmeldung. Dein Konto, deine Seriendaten und dein Tagebuch werden dann nach einer Wartezeit von 30 Tagen endgültig gelöscht. Wenn du dich in dieser Zeit anmeldest, zeigen wir dir, wann die Löschung stattfindet, und du kannst sie entweder abbrechen („Kontolöschung abbrechen“) oder alles sofort löschen („Mein Konto jetzt löschen“). Bei der sofortigen Löschung musst du deinen 6-stelligen Code von Hand eintippen und bestätigen, dass du dein Konto für immer verlierst. Danach werden dein Konto, deine Seriendaten und dein Tagebuch endgültig entfernt. Du kannst uns auch von der Adresse deines Kontos schreiben und um eine frühere Löschung bitten.</p>
+        <p><strong>So beschwerst du dich:</strong> du kannst dich an die Datenschutzbehörde an deinem Wohnort wenden. In Ungarn ist das die Nemzeti Adatvédelmi és Információszabadság Hatóság (NAIH), <a href="https://naih.hu">naih.hu</a>.</p>
+
+        <h2 data-anchor="cookies">9. Cookies und Browser-Speicher</h2>
+        <p>NeverFap setzt keine eigenen Cookies. Es nutzt den lokalen Speicher deines Browsers für Folgendes:</p>
+        <div class="nfx-table">
+          <table>
+            <thead>
+              <tr><th>Name</th><th>Zweck</th><th>Art</th><th>Dauer</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>sb-…-auth-token</td><td>Hält dich angemeldet</td><td>Notwendig</td><td>Bis du dich abmeldest</td></tr>
+              <tr><td>nf_lang</td><td>Merkt sich deine Sprache</td><td>Notwendig</td><td>Bis du es löschst</td></tr>
+              <tr><td>nf_version_choice</td><td>Merkt sich die gewählte App-Version</td><td>Notwendig</td><td>Bis du es löschst</td></tr>
+              <tr><td>nf_consent</td><td>Merkt sich deine Wahl im Cookie-Banner</td><td>Notwendig</td><td>Bis du es löschst</td></tr>
+              <tr><td>nf_maint_bypass, nf_version_preview</td><td>Admin- und Vorschau-Einstellungen (Session Storage)</td><td>Notwendig</td><td>Bis der Tab geschlossen wird</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Cloudflare kann ein eigenes, unbedingt notwendiges Sicherheits-Cookie setzen, wenn es die Website vor Angriffen schützt.</p>
+        <p>Anonyme Seitenaufrufzählungen bleiben aus, solange du nicht „Anonyme Statistik erlauben“ wählst. Sie speichern außer deiner Wahl nichts auf deinem Gerät. Ein Global-Privacy-Control-Signal deines Browsers werten wir ebenfalls als „Nein“. Du kannst deine Meinung jederzeit ändern:</p>
+        <p><button type="button" class="nfx-btn" data-nf-consent-open data-i18n="site.cookies">Cookie-Einstellungen</button></p>
+
+        <h2>10. Sicherheit</h2>
+        <p>Wir nutzen HTTPS für den gesamten Datenverkehr, gehashte Passwörter, verschlüsselte Speicherung bei unserem Datenbank-Host und Zugriffsregeln pro Konto. Kein Online-Dienst ist vollkommen sicher. Wenn eine Verletzung deine Rechte gefährdet, benachrichtigen wir die Behörde und die betroffenen Nutzer, wie es das Gesetz verlangt.</p>
+
+        <h2>11. Altersgrenze</h2>
+        <p>NeverFap ist nur für Personen ab 18 Jahren. Wenn wir erfahren, dass ein Konto jemandem gehört, der jünger ist, löschen wir es. Wenn du glaubst, dass das passiert ist, schreib uns bitte.</p>
+
+        <h2>12. Änderungen</h2>
+        <p>Wenn wir diese Erklärung ändern, aktualisieren wir das Datum oben. Bei wesentlichen Änderungen informieren wir dich zusätzlich in der App, bevor sie in Kraft treten.</p>
+      </article>
+
+      <article class="nfx-prose" lang="es" data-legal-lang="es" hidden>
+        <h1>Política de privacidad</h1>
+        <p class="nfx-updated">Última actualización: 29 de noviembre de 2026</p>
+
+        <div class="nfx-box">
+          <p><strong>La versión corta</strong></p>
+          <ul>
+            <li>Guardamos tu correo electrónico, los datos de tu racha y tu diario para que la app funcione. Se almacenan en la UE (Fráncfort).</li>
+            <li>Otros usuarios no pueden ver nada de esto. <strong>No tiene cifrado de extremo a extremo</strong>, así que quienes gestionan la base de datos pueden acceder técnicamente a ella. Lee <a href="#access">quién puede acceder a tus datos</a>.</li>
+            <li>No mostramos anuncios, no vendemos tus datos y no usamos cookies de seguimiento. Los recuentos anónimos de páginas solo funcionan si los permites.</li>
+            <li>Puedes eliminar entradas del diario en cualquier momento y toda tu cuenta cuando lo pidas.</li>
+          </ul>
+        </div>
+
+        <h2>1. Quiénes somos</h2>
+        <p>NeverFap (neverfap.tommfr38.com) está gestionado por Tomm, con sede en Hungría, que es el responsable del tratamiento de este servicio. Contacto para cualquier asunto de esta política: <a href="mailto:neverfap@tommfr38.com">neverfap@tommfr38.com</a>.</p>
+
+        <h2>2. Qué recogemos</h2>
+        <p><strong>Cuando creas una cuenta</strong></p>
+        <ul>
+          <li>Tu dirección de correo electrónico.</li>
+          <li>Tu contraseña, guardada solo como un hash seguro. No podemos leerla.</li>
+          <li>Marcas de tiempo de la cuenta, como cuándo te registraste y cuándo iniciaste sesión por última vez.</li>
+        </ul>
+        <p><strong>Cuando usas la app</strong></p>
+        <ul>
+          <li>Datos de la racha: cuándo empezó tu racha actual, cuántas recaídas has registrado, tu mejor etapa de llama y tus logros. La app lo guarda automáticamente cada pocos segundos mientras tienes la sesión iniciada.</li>
+          <li>Entradas del diario: el texto que escribes y cuándo lo escribiste.</li>
+          <li>Un código de 6 dígitos vinculado a tu cuenta. Solo te lo mostramos cuando pides eliminar tu cuenta de inmediato, y tienes que escribirlo para confirmar.</li>
+        </ul>
+        <p><strong>Cuando nos contactas</strong></p>
+        <ul>
+          <li>Tu correo electrónico y lo que escribas, por ejemplo en un informe de error o en una petición de ayuda con la contraseña.</li>
+        </ul>
+        <p><strong>Automáticamente, en cada visita</strong></p>
+        <ul>
+          <li>Tu dirección IP, datos del navegador y la página solicitada. Esto llega a los proveedores de la sección 5 como parte normal de cargar un sitio web y aparece en sus registros de corta duración.</li>
+        </ul>
+        <p><strong>Solo si lo permites</strong></p>
+        <ul>
+          <li>Un recuento anónimo de páginas: la ruta de la página, tu idioma, el dominio del sitio desde el que llegaste y la fecha. No contiene dirección IP, ni ID de usuario, ni hora exacta, por lo que no podemos relacionarlo contigo.</li>
+        </ul>
+        <p>No pedimos tu nombre, ubicación, contactos ni datos de pago. Nada de lo que escribes se envía a un servicio de IA.</p>
+
+        <h2>3. Tu racha y tu diario son sensibles</h2>
+        <p>Como NeverFap trata de dejar la pornografía, los datos de tu racha y tu diario pueden revelar información sobre tu vida sexual y tu salud. La ley de la UE lo considera una categoría especial de datos (artículo 9 del RGPD), así que solo los tratamos con tu <strong>consentimiento explícito</strong>, que das al registrarte.</p>
+        <p>Puedes retirar ese consentimiento en cualquier momento eliminando tu cuenta (sección 8). No podemos prestar el servicio sin estos datos, así que retirarlo supone el fin de la cuenta. Retirarlo no afecta a lo que se hizo legalmente antes.</p>
+
+        <h2>4. Para qué los usamos</h2>
+        <div class="nfx-table">
+          <table>
+            <thead>
+              <tr><th>Finalidad</th><th>Datos</th><th>Base jurídica (RGPD)</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Gestionar tu cuenta</td><td>Correo, hash de la contraseña, marcas de tiempo de la cuenta</td><td>Contrato, art. 6(1)(b)</td></tr>
+              <tr><td>Guardar tu racha y tu diario</td><td>Datos de la racha, entradas del diario</td><td>Consentimiento explícito, art. 6(1)(a) y 9(2)(a)</td></tr>
+              <tr><td>Atender solicitudes de eliminación, errores y ayuda</td><td>Correo, tu mensaje</td><td>Contrato, art. 6(1)(b); obligación legal para solicitudes de derechos, art. 6(1)(c)</td></tr>
+              <tr><td>Mantener el sitio seguro y disponible</td><td>Dirección IP, registros de solicitudes</td><td>Intereses legítimos en proteger el servicio, art. 6(1)(f)</td></tr>
+              <tr><td>Recuentos anónimos de páginas</td><td>Ruta de la página, idioma, dominio de origen, fecha</td><td>Consentimiento, art. 6(1)(a)</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>No usamos tus datos para decisiones automatizadas sobre ti, elaboración de perfiles ni publicidad.</p>
+
+        <h2 data-anchor="access">5. Quién puede acceder a tus datos</h2>
+        <p><strong>Otros usuarios:</strong> nunca. Las reglas de la base de datos limitan cada cuenta a su propia racha y su propio diario.</p>
+        <p><strong>Nosotros:</strong> tu diario se guarda como texto legible en la base de datos, cifrado durante el trayecto y en el disco de nuestro proveedor, pero <strong>sin cifrado de extremo a extremo</strong>. Cualquiera con acceso completo a la base de datos podría leerlo técnicamente. Eso incluye al operador y, en principio, al proveedor de alojamiento. Nuestras herramientas de administración muestran tu correo, estadísticas de la racha y cuántas entradas tiene tu diario, pero no lo que dicen. No leemos tu diario salvo que la ley lo exija o que nos lo pidas por un problema con tu cuenta.</p>
+        <p><strong>Proveedores de servicios</strong> que ayudan a gestionar el sitio:</p>
+        <div class="nfx-table">
+          <table>
+            <thead>
+              <tr><th>Proveedor</th><th>Qué hace</th><th>Qué trata</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Supabase</td><td>Base de datos, inicio de sesión y correos de la cuenta</td><td>Todos los datos de cuenta, racha y diario, almacenados en Fráncfort (AWS eu-central-1); dirección IP en los registros</td></tr>
+              <tr><td>GitHub Pages</td><td>Alojamiento del sitio web</td><td>Dirección IP y detalles de la solicitud</td></tr>
+              <tr><td>Cloudflare</td><td>Red, seguridad y dominio</td><td>Dirección IP y detalles de la solicitud</td></tr>
+              <tr><td>Tailwind CDN, jsDelivr</td><td>Bibliotecas de código en las páginas de la app</td><td>Dirección IP y datos del navegador</td></tr>
+              <tr><td>Nuestro proveedor de correo</td><td>Recibir los mensajes enviados a nuestra dirección</td><td>Tu correo y tu mensaje</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Esta Política de privacidad y los Términos se cargan solo desde nuestro propio sitio, aparte de los proveedores de red indicados arriba.</p>
+        <p>No vendemos tus datos ni los compartimos con fines publicitarios. Solo los divulgaríamos si la ley lo exige o para proteger a las personas o al servicio de un daño grave.</p>
+
+        <h2>6. Transferencias internacionales</h2>
+        <p>Los datos de tu cuenta, racha y diario se almacenan en la UE. Algunos de los proveedores indicados tienen su sede en Estados Unidos o pueden tratar allí datos de las solicitudes. En ese caso, nos basamos en la certificación del proveedor en el Marco de Privacidad de Datos UE-EE. UU. o en las Cláusulas Contractuales Tipo de la Comisión Europea.</p>
+
+        <h2>7. Cuánto tiempo los conservamos</h2>
+        <ul>
+          <li><strong>Cuenta, racha y diario:</strong> hasta que los elimines a ellos o a tu cuenta. Por ahora no eliminamos automáticamente las cuentas inactivas.</li>
+          <li><strong>Datos eliminados:</strong> una entrada del diario que eliminas se borra de inmediato. Cuando eliminas tu cuenta, queda marcada para su eliminación y se borra de forma permanente y automática 30 días después. Durante esos 30 días puedes iniciar sesión para cancelar la eliminación o para eliminar la cuenta de inmediato. Una eliminación que confirmes de inmediato surte efecto al instante y no se puede deshacer. Las copias en las copias de seguridad de los proveedores pueden durar hasta unos 30 días más.</li>
+          <li><strong>Correos que nos envías:</strong> hasta que se resuelva el asunto; después se eliminan en un plazo de 12 meses.</li>
+          <li><strong>Registros de los proveedores:</strong> a corto plazo, según establezca cada proveedor.</li>
+          <li><strong>Recuentos anónimos de páginas:</strong> se conservan como estadísticas, ya que no pueden identificar a nadie.</li>
+        </ul>
+
+        <h2>8. Tus derechos y cómo eliminar tu cuenta</h2>
+        <p>Según el RGPD puedes pedir acceso, rectificación, supresión, limitación o portabilidad de tus datos, y oponerte al tratamiento basado en intereses legítimos. Puedes retirar tu consentimiento en cualquier momento. Escribe a <a href="mailto:neverfap@tommfr38.com">neverfap@tommfr38.com</a> desde la dirección de tu cuenta y responderemos en el plazo de un mes.</p>
+        <p><strong>Para eliminar tu cuenta:</strong> ve a <a href="./delete.html">Eliminar mi cuenta</a> y confirma tu inicio de sesión. Tu cuenta, los datos de tu racha y tu diario se eliminan entonces de forma permanente tras un periodo de espera de 30 días. Si inicias sesión durante ese tiempo, te mostramos cuándo se producirá la eliminación y puedes cancelarla («Cancelar la eliminación de la cuenta») o borrarlo todo de inmediato («Eliminar mi cuenta ahora»). La opción inmediata te pide que escribas a mano tu código de 6 dígitos y que confirmes que perderás tu cuenta para siempre; después elimina de forma permanente tu cuenta, los datos de tu racha y tu diario. También puedes escribirnos desde la dirección de tu cuenta y pedirnos que la eliminemos antes.</p>
+        <p><strong>Para reclamar:</strong> puedes dirigirte a la autoridad de protección de datos de tu lugar de residencia. En Hungría es la Nemzeti Adatvédelmi és Információszabadság Hatóság (NAIH), <a href="https://naih.hu">naih.hu</a>.</p>
+
+        <h2 data-anchor="cookies">9. Cookies y almacenamiento del navegador</h2>
+        <p>NeverFap no establece cookies propias. Usa el almacenamiento local de tu navegador para lo siguiente:</p>
+        <div class="nfx-table">
+          <table>
+            <thead>
+              <tr><th>Nombre</th><th>Finalidad</th><th>Tipo</th><th>Duración</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>sb-…-auth-token</td><td>Mantiene tu sesión iniciada</td><td>Necesaria</td><td>Hasta que cierres sesión</td></tr>
+              <tr><td>nf_lang</td><td>Recuerda tu idioma</td><td>Necesaria</td><td>Hasta que lo borres</td></tr>
+              <tr><td>nf_version_choice</td><td>Recuerda la versión de la app que elegiste</td><td>Necesaria</td><td>Hasta que lo borres</td></tr>
+              <tr><td>nf_consent</td><td>Recuerda tu elección en el aviso de cookies</td><td>Necesaria</td><td>Hasta que lo borres</td></tr>
+              <tr><td>nf_maint_bypass, nf_version_preview</td><td>Ajustes de administración y vista previa (almacenamiento de sesión)</td><td>Necesaria</td><td>Hasta que se cierre la pestaña</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Cloudflare puede establecer su propia cookie de seguridad estrictamente necesaria al proteger el sitio de ataques.</p>
+        <p>Los recuentos anónimos de páginas siguen desactivados salvo que elijas «Permitir estadísticas anónimas». No guardan nada en tu dispositivo aparte de tu elección. También tratamos una señal Global Privacy Control de tu navegador como un «no». Puedes cambiar de opinión en cualquier momento:</p>
+        <p><button type="button" class="nfx-btn" data-nf-consent-open data-i18n="site.cookies">Ajustes de cookies</button></p>
+
+        <h2>10. Seguridad</h2>
+        <p>Usamos HTTPS para todo el tráfico, contraseñas con hash, almacenamiento cifrado en el proveedor de nuestra base de datos y reglas de acceso por cuenta. Ningún servicio en línea es perfectamente seguro. Si una brecha pone en riesgo tus derechos, avisaremos a la autoridad y a los usuarios afectados como exige la ley.</p>
+
+        <h2>11. Límite de edad</h2>
+        <p>NeverFap es solo para personas de 18 años o más. Si descubrimos que una cuenta pertenece a alguien menor, la eliminaremos. Si crees que eso ha ocurrido, escríbenos.</p>
+
+        <h2>12. Cambios</h2>
+        <p>Si cambiamos esta política, actualizaremos la fecha de arriba. En caso de cambios importantes, también te avisaremos en la app antes de que entren en vigor.</p>
+      </article>
+
+      <article class="nfx-prose" lang="fr" data-legal-lang="fr" hidden>
+        <h1>Politique de confidentialité</h1>
+        <p class="nfx-updated">Dernière mise à jour : 29 novembre 2026</p>
+
+        <div class="nfx-box">
+          <p><strong>La version courte</strong></p>
+          <ul>
+            <li>Nous stockons ton e-mail, les données de ta série et ton journal pour que l'appli fonctionne. Ils sont hébergés dans l'UE (Francfort).</li>
+            <li>Les autres utilisateurs ne peuvent rien en voir. <strong>Ce n'est pas chiffré de bout en bout</strong>, donc les personnes qui gèrent la base de données peuvent techniquement y accéder. Lis <a href="#access">qui peut accéder à tes données</a>.</li>
+            <li>Nous n'affichons pas de publicité, ne vendons pas tes données et n'utilisons pas de cookies de suivi. Le comptage anonyme des pages ne fonctionne que si tu l'autorises.</li>
+            <li>Tu peux supprimer des entrées du journal à tout moment, et ton compte entier sur demande.</li>
+          </ul>
+        </div>
+
+        <h2>1. Qui nous sommes</h2>
+        <p>NeverFap (neverfap.tommfr38.com) est exploité par Tomm, basé en Hongrie, qui est le responsable du traitement pour ce service. Contact pour tout ce qui concerne cette politique : <a href="mailto:neverfap@tommfr38.com">neverfap@tommfr38.com</a>.</p>
+
+        <h2>2. Ce que nous collectons</h2>
+        <p><strong>Quand tu crées un compte</strong></p>
+        <ul>
+          <li>Ton adresse e-mail.</li>
+          <li>Ton mot de passe, stocké uniquement sous forme de hachage sécurisé. Nous ne pouvons pas le lire.</li>
+          <li>Les horodatages du compte, par exemple quand tu t'es inscrit et connecté pour la dernière fois.</li>
+        </ul>
+        <p><strong>Quand tu utilises l'appli</strong></p>
+        <ul>
+          <li>Données de série : quand ta série actuelle a commencé, combien de rechutes tu as enregistrées, ton meilleur stade de flamme et tes succès. L'appli les enregistre automatiquement toutes les quelques secondes tant que tu es connecté.</li>
+          <li>Entrées du journal : le texte que tu écris et le moment où tu l'as écrit.</li>
+          <li>Un code à 6 chiffres lié à ton compte. Nous ne te le montrons que quand tu demandes la suppression immédiate de ton compte, et tu dois le saisir pour confirmer.</li>
+        </ul>
+        <p><strong>Quand tu nous contactes</strong></p>
+        <ul>
+          <li>Ton adresse e-mail et ce que tu écris, par exemple dans un signalement de bug ou une demande d'aide pour le mot de passe.</li>
+        </ul>
+        <p><strong>Automatiquement, à chaque visite</strong></p>
+        <ul>
+          <li>Ton adresse IP, des informations sur ton navigateur et la page demandée. Cela parvient aux prestataires de la section 5 dans le cadre normal du chargement d'un site web et apparaît dans leurs journaux de courte durée.</li>
+        </ul>
+        <p><strong>Seulement si tu l'autorises</strong></p>
+        <ul>
+          <li>Un comptage anonyme des pages : le chemin de la page, ta langue, le domaine du site qui t'a envoyé ici et la date. Il ne contient ni adresse IP, ni identifiant d'utilisateur, ni heure exacte, donc nous ne pouvons pas le relier à toi.</li>
+        </ul>
+        <p>Nous ne demandons ni ton nom, ni ta position, ni tes contacts, ni tes moyens de paiement. Rien de ce que tu saisis n'est envoyé à un service d'IA.</p>
+
+        <h2>3. Ta série et ton journal sont sensibles</h2>
+        <p>NeverFap sert à arrêter la pornographie, donc les données de ta série et ton journal peuvent révéler des informations sur ta vie sexuelle et ta santé. Le droit de l'UE y voit une catégorie particulière de données (article 9 du RGPD), nous ne les traitons donc qu'avec ton <strong>consentement explicite</strong>, que tu donnes à l'inscription.</p>
+        <p>Tu peux retirer ce consentement à tout moment en supprimant ton compte (section 8). Nous ne pouvons pas faire fonctionner le service sans ces données, donc le retirer met fin au compte. Le retrait n'affecte pas ce qui a été fait légalement avant.</p>
+
+        <h2>4. Pourquoi nous les utilisons</h2>
+        <div class="nfx-table">
+          <table>
+            <thead>
+              <tr><th>Finalité</th><th>Données</th><th>Base légale (RGPD)</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Faire fonctionner ton compte</td><td>E-mail, hachage du mot de passe, horodatages du compte</td><td>Contrat, art. 6(1)(b)</td></tr>
+              <tr><td>Enregistrer ta série et ton journal</td><td>Données de série, entrées du journal</td><td>Consentement explicite, art. 6(1)(a) et 9(2)(a)</td></tr>
+              <tr><td>Traiter les demandes de suppression, de bugs et d'aide</td><td>E-mail, ton message</td><td>Contrat, art. 6(1)(b) ; obligation légale pour les demandes d'exercice de droits, art. 6(1)(c)</td></tr>
+              <tr><td>Garder le site sûr et disponible</td><td>Adresse IP, journaux de requêtes</td><td>Intérêts légitimes à protéger le service, art. 6(1)(f)</td></tr>
+              <tr><td>Comptage anonyme des pages</td><td>Chemin de la page, langue, domaine de provenance, date</td><td>Consentement, art. 6(1)(a)</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Nous n'utilisons pas tes données pour des décisions automatisées te concernant, du profilage ou de la publicité.</p>
+
+        <h2 data-anchor="access">5. Qui peut accéder à tes données</h2>
+        <p><strong>Les autres utilisateurs :</strong> jamais. Les règles de la base de données limitent chaque compte à sa propre série et à son propre journal.</p>
+        <p><strong>Nous :</strong> ton journal est stocké sous forme de texte lisible dans la base de données, chiffré pendant le transfert et sur le disque de notre hébergeur, mais <strong>pas chiffré de bout en bout</strong>. Toute personne ayant un accès complet à la base de données pourrait techniquement le lire. Cela inclut l'exploitant et, en principe, l'hébergeur. Nos outils d'administration affichent ton e-mail, les statistiques de ta série et le nombre d'entrées de ton journal, mais pas leur contenu. Nous ne lisons pas ton journal, sauf si la loi l'exige ou si tu nous le demandes à cause d'un problème avec ton compte.</p>
+        <p><strong>Les prestataires</strong> qui aident à faire fonctionner le site :</p>
+        <div class="nfx-table">
+          <table>
+            <thead>
+              <tr><th>Prestataire</th><th>Ce qu'il fait</th><th>Ce qu'il traite</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Supabase</td><td>Base de données, connexion et e-mails du compte</td><td>Toutes les données de compte, de série et de journal, stockées à Francfort (AWS eu-central-1) ; adresse IP dans les journaux</td></tr>
+              <tr><td>GitHub Pages</td><td>Hébergement du site</td><td>Adresse IP et détails de la requête</td></tr>
+              <tr><td>Cloudflare</td><td>Réseau, sécurité et domaine</td><td>Adresse IP et détails de la requête</td></tr>
+              <tr><td>Tailwind CDN, jsDelivr</td><td>Bibliothèques de code sur les pages de l'appli</td><td>Adresse IP et informations sur le navigateur</td></tr>
+              <tr><td>Notre fournisseur d'e-mail</td><td>Réception des messages envoyés à notre adresse</td><td>Ton e-mail et ton message</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Cette Politique de confidentialité et les Conditions ne se chargent que depuis notre propre site, hormis les prestataires réseau ci-dessus.</p>
+        <p>Nous ne vendons pas tes données et ne les partageons pas à des fins publicitaires. Nous ne les divulguerions que si la loi l'exige, ou pour protéger des personnes ou le service d'un préjudice grave.</p>
+
+        <h2>6. Transferts internationaux</h2>
+        <p>Les données de ton compte, de ta série et de ton journal sont stockées dans l'UE. Certains prestataires ci-dessus sont basés aux États-Unis ou peuvent y traiter des données de requête. Dans ce cas, nous nous appuyons sur la certification du prestataire au titre du EU-US Data Privacy Framework ou sur les clauses contractuelles types de la Commission européenne.</p>
+
+        <h2>7. Combien de temps nous les conservons</h2>
+        <ul>
+          <li><strong>Compte, série et journal :</strong> jusqu'à ce que tu les supprimes ou que tu supprimes ton compte. Nous ne supprimons pas actuellement les comptes inactifs automatiquement.</li>
+          <li><strong>Données supprimées :</strong> une entrée du journal que tu supprimes est effacée immédiatement. Quand tu supprimes ton compte, il est marqué pour suppression et effacé définitivement et automatiquement 30 jours plus tard. Pendant ces 30 jours, tu peux te connecter pour annuler la suppression ou pour supprimer le compte immédiatement. Une suppression que tu confirmes immédiatement prend effet tout de suite et est irréversible. Les copies dans les sauvegardes des prestataires peuvent subsister jusqu'à environ 30 jours de plus.</li>
+          <li><strong>E-mails que tu nous envoies :</strong> jusqu'à la résolution de l'affaire, puis supprimés dans les 12 mois.</li>
+          <li><strong>Journaux des prestataires :</strong> à court terme, selon ce que fixe chaque prestataire.</li>
+          <li><strong>Comptage anonyme des pages :</strong> conservé comme statistique, puisqu'il ne permet d'identifier personne.</li>
+        </ul>
+
+        <h2>8. Tes droits et comment supprimer ton compte</h2>
+        <p>En vertu du RGPD, tu peux demander l'accès, la rectification, l'effacement, la limitation ou la portabilité de tes données, et t'opposer au traitement fondé sur des intérêts légitimes. Tu peux retirer ton consentement à tout moment. Écris à <a href="mailto:neverfap@tommfr38.com">neverfap@tommfr38.com</a> depuis l'adresse de ton compte et nous répondrons dans un délai d'un mois.</p>
+        <p><strong>Pour supprimer ton compte :</strong> va sur <a href="./delete.html">Supprimer mon compte</a> et confirme ta connexion. Ton compte, les données de ta série et ton journal sont alors supprimés définitivement après un délai d'attente de 30 jours. Si tu te connectes pendant ce temps, nous t'indiquons quand la suppression aura lieu et tu peux soit l'annuler (« Annuler la suppression du compte »), soit tout supprimer tout de suite (« Supprimer mon compte maintenant »). L'option immédiate te demande de saisir ton code à 6 chiffres à la main et de confirmer que tu perdras ton compte pour toujours, puis supprime définitivement ton compte, les données de ta série et ton journal. Tu peux aussi nous écrire depuis l'adresse de ton compte et nous demander de le supprimer plus tôt.</p>
+        <p><strong>Pour déposer une plainte :</strong> tu peux contacter l'autorité de protection des données de ton lieu de résidence. En Hongrie, c'est la Nemzeti Adatvédelmi és Információszabadság Hatóság (NAIH), <a href="https://naih.hu">naih.hu</a>.</p>
+
+        <h2 data-anchor="cookies">9. Cookies et stockage du navigateur</h2>
+        <p>NeverFap ne dépose aucun cookie propre. Il utilise le stockage local de ton navigateur pour ce qui suit :</p>
+        <div class="nfx-table">
+          <table>
+            <thead>
+              <tr><th>Nom</th><th>Finalité</th><th>Type</th><th>Durée</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>sb-…-auth-token</td><td>Te garde connecté</td><td>Nécessaire</td><td>Jusqu'à ta déconnexion</td></tr>
+              <tr><td>nf_lang</td><td>Mémorise ta langue</td><td>Nécessaire</td><td>Jusqu'à ce que tu l'effaces</td></tr>
+              <tr><td>nf_version_choice</td><td>Mémorise la version de l'appli que tu as choisie</td><td>Nécessaire</td><td>Jusqu'à ce que tu l'effaces</td></tr>
+              <tr><td>nf_consent</td><td>Mémorise ton choix sur la bannière de cookies</td><td>Nécessaire</td><td>Jusqu'à ce que tu l'effaces</td></tr>
+              <tr><td>nf_maint_bypass, nf_version_preview</td><td>Réglages d'administration et d'aperçu (stockage de session)</td><td>Nécessaire</td><td>Jusqu'à la fermeture de l'onglet</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Cloudflare peut déposer son propre cookie de sécurité strictement nécessaire lorsqu'il protège le site contre les attaques.</p>
+        <p>Le comptage anonyme des pages reste désactivé sauf si tu choisis « Autoriser les stats anonymes ». Il ne stocke rien sur ton appareil à part ton choix. Nous traitons aussi un signal Global Privacy Control de ton navigateur comme un « non ». Tu peux changer d'avis à tout moment :</p>
+        <p><button type="button" class="nfx-btn" data-nf-consent-open data-i18n="site.cookies">Paramètres des cookies</button></p>
+
+        <h2>10. Sécurité</h2>
+        <p>Nous utilisons HTTPS pour tout le trafic, des mots de passe hachés, un stockage chiffré chez notre hébergeur de base de données et des règles d'accès par compte. Aucun service en ligne n'est parfaitement sûr. Si une violation met tes droits en danger, nous préviendrons l'autorité et les utilisateurs concernés comme la loi l'exige.</p>
+
+        <h2>11. Limite d'âge</h2>
+        <p>NeverFap est réservé aux personnes de 18 ans ou plus. Si nous apprenons qu'un compte appartient à une personne plus jeune, nous le supprimerons. Si tu penses que c'est arrivé, écris-nous.</p>
+
+        <h2>12. Modifications</h2>
+        <p>Si nous modifions cette politique, nous mettrons à jour la date en haut. Pour les changements importants, nous te le dirons aussi dans l'appli avant leur entrée en vigueur.</p>
+      </article>
+
+      <article class="nfx-prose" lang="hu" data-legal-lang="hu" hidden>
+        <h1>Adatvédelmi tájékoztató</h1>
+        <p class="nfx-updated">Utolsó frissítés: 2026. november 29.</p>
+
+        <div class="nfx-box">
+          <p><strong>A rövid változat</strong></p>
+          <ul>
+            <li>Tároljuk az e-mail-címedet, a sorozatod adatait és a naplódat, hogy az alkalmazás működjön. Az adatok az EU-ban (Frankfurt) vannak.</li>
+            <li>Más felhasználók semmit sem látnak ebből. <strong>Nincs végpontok közötti titkosítás</strong>, ezért az adatbázist üzemeltetők technikailag hozzáférhetnek. Olvasd el, <a href="#access">kik férhetnek hozzá az adataidhoz</a>.</li>
+            <li>Nem jelenítünk meg hirdetést, nem adjuk el az adataidat, és nem használunk követő sütiket. Az anonim oldalszámlálás csak akkor fut, ha engedélyezed.</li>
+            <li>A naplóbejegyzéseket bármikor törölheted, a teljes fiókodat pedig kérésre.</li>
+          </ul>
+        </div>
+
+        <h2>1. Kik vagyunk</h2>
+        <p>A NeverFapet (neverfap.tommfr38.com) Tomm üzemelteti, Magyarországon, aki a szolgáltatás adatkezelője. Kapcsolat a tájékoztatóval kapcsolatos bármilyen ügyben: <a href="mailto:neverfap@tommfr38.com">neverfap@tommfr38.com</a>.</p>
+
+        <h2>2. Mit gyűjtünk</h2>
+        <p><strong>Amikor fiókot hozol létre</strong></p>
+        <ul>
+          <li>Az e-mail-címedet.</li>
+          <li>A jelszavadat, amelyet csak biztonságos hashként tárolunk. Mi nem tudjuk elolvasni.</li>
+          <li>A fiók időbélyegeit, például hogy mikor regisztráltál és mikor jelentkeztél be utoljára.</li>
+        </ul>
+        <p><strong>Amikor használod az alkalmazást</strong></p>
+        <ul>
+          <li>Sorozatadatok: mikor kezdődött a jelenlegi sorozatod, hány visszaesést rögzítettél, a legjobb lángfokozatod és az eredményeid. Az alkalmazás ezt néhány másodpercenként automatikusan menti, amíg be vagy jelentkezve.</li>
+          <li>Naplóbejegyzések: a szöveg, amit írsz, és hogy mikor írtad.</li>
+          <li>Egy 6 jegyű kód, amely a fiókodhoz kapcsolódik. Csak akkor mutatjuk meg, ha azonnal törölni szeretnéd a fiókodat, és a megerősítéshez be kell gépelned.</li>
+        </ul>
+        <p><strong>Amikor felveszed velünk a kapcsolatot</strong></p>
+        <ul>
+          <li>Az e-mail-címedet és amit írsz, például egy hibajelentésben vagy jelszósegítség-kérésben.</li>
+        </ul>
+        <p><strong>Automatikusan, minden látogatáskor</strong></p>
+        <ul>
+          <li>Az IP-címedet, a böngésződ adatait és a kért oldalt. Ez egy weboldal betöltésének szokásos részeként eljut az 5. szakaszban szereplő szolgáltatókhoz, és megjelenik azok rövid életű naplóiban.</li>
+        </ul>
+        <p><strong>Csak ha engedélyezed</strong></p>
+        <ul>
+          <li>Anonim oldalszámlálás: az oldal útvonala, a nyelvbeállításod, a hozzánk irányító oldal domainje és a dátum. Nem tartalmaz IP-címet, felhasználói azonosítót vagy pontos időt, ezért nem tudjuk összekapcsolni veled.</li>
+        </ul>
+        <p>Nem kérjük a nevedet, tartózkodási helyedet, névjegyeidet vagy fizetési adataidat. Semmi, amit beírsz, nem kerül mesterséges intelligencia szolgáltatáshoz.</p>
+
+        <h2>3. A sorozatod és a naplód érzékeny adat</h2>
+        <p>Mivel a NeverFap a pornó elhagyásáról szól, a sorozatod adatai és a naplód információt árulhatnak el a szexuális életedről és az egészségedről. Az uniós jog ezt az adatok különleges kategóriájának tekinti (GDPR 9. cikk), ezért csak a <strong>kifejezett hozzájárulásoddal</strong> kezeljük, amelyet regisztrációkor adsz meg.</p>
+        <p>Ezt a hozzájárulást bármikor visszavonhatod a fiókod törlésével (8. szakasz). E nélkül az adat nélkül nem tudjuk működtetni a szolgáltatást, így a visszavonás a fiók megszűnésével jár. A visszavonás nem érinti azt, ami korábban jogszerűen megtörtént.</p>
+
+        <h2>4. Miért használjuk</h2>
+        <div class="nfx-table">
+          <table>
+            <thead>
+              <tr><th>Cél</th><th>Adat</th><th>Jogalap (GDPR)</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>A fiókod működtetése</td><td>E-mail, jelszó-hash, fiók időbélyegei</td><td>Szerződés, 6. cikk (1) b)</td></tr>
+              <tr><td>A sorozatod és a naplód mentése</td><td>Sorozatadatok, naplóbejegyzések</td><td>Kifejezett hozzájárulás, 6. cikk (1) a) és 9. cikk (2) a)</td></tr>
+              <tr><td>Törlési, hiba- és segítségkérések kezelése</td><td>E-mail, az üzeneted</td><td>Szerződés, 6. cikk (1) b); jogi kötelezettség az érintetti jogok gyakorlásánál, 6. cikk (1) c)</td></tr>
+              <tr><td>Az oldal biztonságának és elérhetőségének fenntartása</td><td>IP-cím, kérésnaplók</td><td>A szolgáltatás védelméhez fűződő jogos érdek, 6. cikk (1) f)</td></tr>
+              <tr><td>Anonim oldalszámlálás</td><td>Oldal útvonala, nyelv, hivatkozó domain, dátum</td><td>Hozzájárulás, 6. cikk (1) a)</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Az adataidat nem használjuk rólad szóló automatizált döntésekhez, profilozáshoz vagy hirdetéshez.</p>
+
+        <h2 data-anchor="access">5. Kik férhetnek hozzá az adataidhoz</h2>
+        <p><strong>Más felhasználók:</strong> soha. Az adatbázis szabályai minden fiókot a saját sorozatára és naplójára korlátoznak.</p>
+        <p><strong>Mi:</strong> a naplód olvasható szövegként van az adatbázisban, a hozzá vezető úton és a tárhelyszolgáltatónk lemezén titkosítva, de <strong>nem végpontok közötti titkosítással</strong>. Aki teljes adatbázis-hozzáféréssel rendelkezik, technikailag el tudná olvasni. Ez az üzemeltető, és elvileg a tárhelyszolgáltató. Az adminisztrációs eszközeink megmutatják az e-mail-címedet, a sorozat statisztikáit és hogy hány naplóbejegyzésed van, de azt nem, hogy mit tartalmaznak. Nem olvassuk a naplódat, kivéve, ha a törvény megköveteli, vagy ha te kéred a fiókoddal kapcsolatos probléma miatt.</p>
+        <p><strong>Szolgáltatók</strong>, akik segítenek az oldal működtetésében:</p>
+        <div class="nfx-table">
+          <table>
+            <thead>
+              <tr><th>Szolgáltató</th><th>Mit csinál</th><th>Mit kezel</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Supabase</td><td>Adatbázis, bejelentkezés és fiókértesítő e-mailek</td><td>Minden fiók-, sorozat- és naplóadat, Frankfurtban tárolva (AWS eu-central-1); IP-cím a naplókban</td></tr>
+              <tr><td>GitHub Pages</td><td>Weboldal-tárhely</td><td>IP-cím és a kérés adatai</td></tr>
+              <tr><td>Cloudflare</td><td>Hálózat, biztonság és domain</td><td>IP-cím és a kérés adatai</td></tr>
+              <tr><td>Tailwind CDN, jsDelivr</td><td>Kódkönyvtárak az alkalmazás oldalain</td><td>IP-cím és a böngésző adatai</td></tr>
+              <tr><td>E-mail-szolgáltatónk</td><td>A címünkre küldött üzenetek fogadása</td><td>Az e-mail-címed és az üzeneted</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Ez az Adatvédelmi tájékoztató és a Feltételek a fenti hálózati szolgáltatókat leszámítva kizárólag a saját oldalunkról töltődnek be.</p>
+        <p>Nem adjuk el az adataidat, és nem osztjuk meg hirdetési célra. Csak akkor adnánk ki, ha a törvény megköveteli, vagy ha embereket vagy a szolgáltatást kell megvédeni súlyos kártól.</p>
+
+        <h2>6. Nemzetközi adattovábbítás</h2>
+        <p>A fiókod, a sorozatod és a naplód adatait az EU-ban tároljuk. A fent felsorolt szolgáltatók egy része az Egyesült Államokban székel, vagy ott kezelheti a kérések adatait. Ilyenkor a szolgáltató EU–USA adatvédelmi keretrendszer (Data Privacy Framework) szerinti tanúsítványára vagy az Európai Bizottság általános szerződési feltételeire (SCC) támaszkodunk.</p>
+
+        <h2>7. Mennyi ideig őrizzük meg</h2>
+        <ul>
+          <li><strong>Fiók, sorozat és napló:</strong> amíg törölnöd nem őket vagy a fiókodat. Az inaktív fiókokat jelenleg nem töröljük automatikusan.</li>
+          <li><strong>Törölt adatok:</strong> a törölt naplóbejegyzés azonnal eltűnik. Ha törlöd a fiókodat, az törlésre lesz jelölve, és 30 nap múlva automatikusan véglegesen törlődik. E 30 nap alatt bejelentkezhetsz, hogy visszavond a törlést, vagy hogy azonnal töröld a fiókot. Az azonnal megerősített törlés rögtön életbe lép, és nem vonható vissza. A szolgáltatók biztonsági mentéseiben lévő másolatok még legfeljebb kb. 30 napig megmaradhatnak.</li>
+          <li><strong>Nekünk küldött e-mailek:</strong> az ügy lezárultáig, utána 12 hónapon belül töröljük.</li>
+          <li><strong>A szolgáltatók naplói:</strong> rövid ideig, az adott szolgáltató szabályai szerint.</li>
+          <li><strong>Anonim oldalszámlálás:</strong> statisztikaként megőrizzük, mivel nem azonosíthat senkit.</li>
+        </ul>
+
+        <h2>8. A jogaid és a fiókod törlése</h2>
+        <p>A GDPR alapján kérheted az adataidhoz való hozzáférést, helyesbítést, törlést, korlátozást vagy hordozhatóságot, és tiltakozhatsz a jogos érdeken alapuló adatkezelés ellen. A hozzájárulásodat bármikor visszavonhatod. Írj a <a href="mailto:neverfap@tommfr38.com">neverfap@tommfr38.com</a> címre a fiókod e-mail-címéről, és egy hónapon belül válaszolunk.</p>
+        <p><strong>A fiókod törlése:</strong> menj a <a href="./delete.html">Fiókom törlése</a> oldalra, és erősítsd meg a bejelentkezésedet. A fiókod, a sorozatod adatai és a naplód ezután 30 napos várakozási idő elteltével véglegesen törlődnek. Ha ez alatt bejelentkezel, megmutatjuk, mikor történik a törlés, és vagy visszavonhatod („Fióktörlés visszavonása”), vagy azonnal mindent törölhetsz („Fiókom törlése most”). Az azonnali törlés során kézzel be kell gépelned a 6 jegyű kódodat, és meg kell erősítened, hogy örökre elveszíted a fiókodat; ezután a fiókod, a sorozatod adatai és a naplód véglegesen törlődnek. Írhatsz nekünk a fiókod e-mail-címéről is, és kérheted a korábbi törlést.</p>
+        <p><strong>Panasz:</strong> fordulhatsz a lakóhelyed szerinti adatvédelmi hatósághoz. Magyarországon ez a Nemzeti Adatvédelmi és Információszabadság Hatóság (NAIH), <a href="https://naih.hu">naih.hu</a>.</p>
+
+        <h2 data-anchor="cookies">9. Sütik és böngészőtárhely</h2>
+        <p>A NeverFap nem állít be saját sütiket. A böngésződ helyi tárhelyét használja a következőkre:</p>
+        <div class="nfx-table">
+          <table>
+            <thead>
+              <tr><th>Név</th><th>Cél</th><th>Típus</th><th>Meddig él</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>sb-…-auth-token</td><td>Bejelentkezve tart</td><td>Szükséges</td><td>Kijelentkezésig</td></tr>
+              <tr><td>nf_lang</td><td>Megjegyzi a nyelvedet</td><td>Szükséges</td><td>Amíg nem törlöd</td></tr>
+              <tr><td>nf_version_choice</td><td>Megjegyzi a választott alkalmazásverziót</td><td>Szükséges</td><td>Amíg nem törlöd</td></tr>
+              <tr><td>nf_consent</td><td>Megjegyzi a süti-sávon hozott döntésedet</td><td>Szükséges</td><td>Amíg nem törlöd</td></tr>
+              <tr><td>nf_maint_bypass, nf_version_preview</td><td>Admin és előnézeti beállítások (munkamenet-tárhely)</td><td>Szükséges</td><td>A lap bezárásáig</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>A Cloudflare beállíthat saját, feltétlenül szükséges biztonsági sütit, amikor az oldalt támadások ellen védi.</p>
+        <p>Az anonim oldalszámlálás kikapcsolva marad, hacsak nem az „Anonim statisztika engedélyezése” gombot választod. A döntésedet leszámítva semmit nem tárol az eszközödön. A böngésződ Global Privacy Control jelzését is „nem”-nek tekintjük. Bármikor meggondolhatod magad:</p>
+        <p><button type="button" class="nfx-btn" data-nf-consent-open data-i18n="site.cookies">Süti-beállítások</button></p>
+
+        <h2>10. Biztonság</h2>
+        <p>Minden forgalomhoz HTTPS-t, hashelt jelszavakat, az adatbázis-szolgáltatónknál titkosított tárolást és fiókonkénti adatbázis-hozzáférési szabályokat használunk. Egyetlen online szolgáltatás sem tökéletesen biztonságos. Ha egy incidens a jogaidat veszélyezteti, a törvény előírása szerint értesítjük a hatóságot és az érintett felhasználókat.</p>
+
+        <h2>11. Korhatár</h2>
+        <p>A NeverFap csak 18 éves vagy idősebb személyeknek szól. Ha megtudjuk, hogy egy fiók fiatalabb személyé, töröljük. Ha úgy gondolod, hogy ez megtörtént, kérjük, írj nekünk.</p>
+
+        <h2>12. Változások</h2>
+        <p>Ha megváltoztatjuk ezt a tájékoztatót, frissítjük a tetején lévő dátumot. Jelentős változásokról a hatálybalépés előtt az alkalmazásban is értesítünk.</p>
       </article>
 
       <div data-nf-legal></div>

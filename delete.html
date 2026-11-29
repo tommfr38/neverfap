@@ -27,7 +27,7 @@
     <link rel="manifest" href="./site.webmanifest" />
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.58.0/dist/umd/supabase.js" integrity="sha384-KX6Y/AMIv9qA8TLCDul2JatZWeyrJVgj3Xu/0r30Nr05xO8md1+wHAgtdsRV9LoE" crossorigin="anonymous"></script>
     <script src="./config.js"></script>
-    <script src="./i18n.js?v=6"></script>
+    <script src="./i18n.js?v=8"></script>
     <script src="./maintenance-check.js?v=4"></script>
     <link rel="stylesheet" href="./site.css?v=1" />
     <script src="./site.js?v=1" defer></script>
@@ -46,7 +46,7 @@
           <a href="./index.html" data-i18n="del.back" class="text-sm text-white/70 hover:text-white">← Back</a>
           <h1 data-i18n="del.title" class="mt-4 text-3xl font-extrabold tracking-tight">Delete Account</h1>
           <p data-i18n="del.sub" class="mt-2 text-sm text-white/60">
-            Confirm your credentials to generate your deletion code.
+            Confirm your credentials to schedule your account for deletion.
           </p>
         </div>
 
@@ -97,15 +97,14 @@
         <!-- RIGHT SIDE SUCCESS (swapped) -->
         <div>
           <div id="successTitle" data-i18n="del.okTitle" class="hidden text-4xl font-extrabold text-white">
-            Correct credentials!
+            Deletion scheduled
           </div>
 
           <div id="successSubtitle" class="hidden mt-3 text-sm text-white/60">
-            <span data-i18n="del.okSub">To delete your account, please send the following 6 digit code to</span>
-            <span class="font-semibold text-white/80">neverfap@tommfr38.com</span>
+            <span data-i18n="del.okSub">Your account and data will be permanently deleted on the date below. Until then you can log in to cancel the deletion or to delete your account right away.</span>
           </div>
 
-          <div id="successCode" class="hidden mt-6 text-6xl font-extrabold tracking-tight text-orange-400">
+          <div id="successCode" class="hidden mt-6 text-4xl font-extrabold tracking-tight text-orange-400">
             ------
           </div>
         </div>
@@ -149,13 +148,9 @@
             return;
           }
 
-          const { data: profile, error: profileErr } = await supa
-            .from("profiles")
-            .select("user_cookie")
-            .eq("id", data.user.id)
-            .single();
+          const { data: deleteOn, error: reqErr } = await supa.rpc("request_account_deletion");
 
-          if (profileErr || !profile?.user_cookie) {
+          if (reqErr || !deleteOn) {
             err.textContent = t("del.errCode");
             err.classList.remove("hidden");
             return;
@@ -163,7 +158,7 @@
 
           successTitle.classList.remove("hidden");
           successSubtitle.classList.remove("hidden");
-          successCode.textContent = profile.user_cookie;
+          successCode.textContent = new Date(deleteOn).toLocaleDateString(document.documentElement.lang || undefined, { day: "numeric", month: "long", year: "numeric" });
           successCode.classList.remove("hidden");
 
           await supa.auth.signOut();

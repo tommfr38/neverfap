@@ -139,10 +139,86 @@
   font-size: 14px;
   font-weight: 600;
 }
+/* ----- Log in / Create account switch ----- */
+.nfx-tabs {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid var(--nfx-line);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.04);
+}
+/* Sliding pill behind the active tab. */
+.nfx-tabs::before {
+  content: "";
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  left: 4px;
+  width: calc(50% - 6px);
+  border-radius: 10px;
+  background: var(--nfx-brand);
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.nfx-tabs[data-mode="signup"]::before { transform: translateX(calc(100% + 4px)); }
+.nfx-tabs button {
+  position: relative;
+  z-index: 1;
+  min-height: 40px;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--nfx-muted);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+.nfx-tabs button:hover { color: var(--nfx-ink); }
+.nfx-tabs button[aria-selected="true"] { color: var(--nfx-brand-ink); }
+.nfx-tabs button:focus-visible { outline: 2px solid var(--nfx-ink); outline-offset: 2px; }
+/* Consent boxes slide open in create-account mode. */
+.nfx-collapse {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows 0.35s ease, opacity 0.25s ease;
+}
+.nfx-collapse.is-open { grid-template-rows: 1fr; opacity: 1; }
+.nfx-collapse__inner { overflow: hidden; min-height: 0; }
+.nfx-collapse .nfx-consent { padding: 4px 0 2px; }
+.nfx-collapse .nfx-consent label {
+  padding: 12px 14px;
+  border: 1px solid var(--nfx-line);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.03);
+}
+#btnLogin[hidden], #btnSignup[hidden], #btnForgotPassword[hidden] { display: none !important; }
+@media (prefers-reduced-motion: reduce) { .nfx-collapse, .nfx-tabs::before { transition: none; } }
 input[aria-invalid="true"] {
   border-color: #ef4444 !important;
   box-shadow: 0 0 0 1px #ef4444;
 }
+
+/* ----- Legal pages: language picker and translation notice ----- */
+.nfx-lang-bar { display: flex; justify-content: flex-end; margin-top: 12px; }
+.nfx-select {
+  min-height: 40px;
+  padding: 6px 12px;
+  border: 1px solid var(--nfx-line);
+  border-radius: 12px;
+  background: var(--nfx-card);
+  color: var(--nfx-ink);
+  font: inherit;
+  font-size: 14px;
+}
+.nfx-select:focus-visible { outline: 2px solid var(--nfx-brand); outline-offset: 2px; }
+#nfxTranslationNote { margin-top: 20px; }
+#nfxTranslationNote[hidden], .nfx-prose[hidden] { display: none; }
 
 /* ----- Standalone pages ----- */
 .nfx-page {

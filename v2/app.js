@@ -906,13 +906,19 @@ function getStageInfoRows() {
   async function loadProfile() {
     await ensureProfileRow();
 
-    const { data, error } = await supa
-      .from("profiles")
-      .select("started_at, achievements, fail_count, best_stage")
-      .eq("id", sessionUser.id)
-      .single();
+    const PROFILE_COLS = "started_at, achievements, fail_count, best_stage";
+    const readProfile = (cols) => supa.from("profiles").select(cols).eq("id", sessionUser.id).single();
+    let { data, error } = await readProfile(PROFILE_COLS + ", deletion_requested_at");
+    // Until the deletion migration is applied that column doesn't exist.
+    if (error) ({ data, error } = await readProfile(PROFILE_COLS));
 
     if (error) throw error;
+
+    // Account is waiting for deletion: that page offers cancel / delete now.
+    if (data?.deletion_requested_at) {
+      window.location.replace("./delete-pending.html");
+      return;
+    }
 
     startedAt = data?.started_at ? new Date(data.started_at) : null;
     achievements = data?.achievements || {};
@@ -1113,6 +1119,58 @@ function getStageInfoRows() {
     return true;
   }
 
+  // ----- Log in / Create account mode -----
+  // Login is the default. "Create account" reveals the consent boxes and swaps
+  // the primary button, so the two actions are never side by side.
+  const tabLogin = document.getElementById("tabLogin");
+  const tabSignup = document.getElementById("tabSignup");
+  const consentWrap = document.getElementById("consentWrap");
+  const authTitle = document.getElementById("authTitle");
+  let signupMode = false;
+
+  const reduceMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+
+  // Slide an element in from the side the new mode lives on.
+  function slideIn(el, fromX) {
+    if (!el || reduceMotion || !el.animate) return;
+    el.animate(
+      [{ opacity: 0, transform: `translateX(${fromX}px)` }, { opacity: 1, transform: "translateX(0)" }],
+      { duration: 380, easing: "cubic-bezier(0.16, 1, 0.3, 1)" }
+    );
+  }
+
+  function setAuthMode(signup, animate = false) {
+    const changed = !!signup !== signupMode;
+    signupMode = !!signup;
+    tabLogin?.parentElement?.setAttribute("data-mode", signupMode ? "signup" : "login");
+    tabLogin?.setAttribute("aria-selected", String(!signupMode));
+    tabSignup?.setAttribute("aria-selected", String(signupMode));
+    consentWrap?.classList.toggle("is-open", signupMode);
+    consentWrap?.setAttribute("aria-hidden", String(!signupMode));
+    if (consentWrap) consentWrap.inert = !signupMode;
+    if (btnLogin) btnLogin.hidden = signupMode;
+    if (btnSignup) btnSignup.hidden = !signupMode;
+    if (btnForgotPassword) btnForgotPassword.hidden = signupMode;
+    passEl?.setAttribute("autocomplete", signupMode ? "new-password" : "current-password");
+    if (authTitle) {
+      const key = signupMode ? "auth.tabSignup" : "auth.title";
+      authTitle.setAttribute("data-i18n", key);
+      authTitle.textContent = t(key);
+    }
+    showAuthError("");
+    if (animate && changed) {
+      const dx = signupMode ? 18 : -18;
+      slideIn(authTitle, dx);
+      slideIn(signupMode ? btnSignup : btnLogin, dx);
+      // The left pane pans the other way so the whole card feels like one move.
+      slideIn(document.getElementById("authHero"), -dx * 1.6);
+    }
+  }
+
+  on(tabLogin, "click", () => setAuthMode(false, true));
+  on(tabSignup, "click", () => setAuthMode(true, true));
+  setAuthMode(location.hash === "#signup");
+
   on(emailEl, "input", () => showAuthError(""));
   on(passEl, "input", () => showAuthError(""));
 
@@ -1151,7 +1209,8 @@ function getStageInfoRows() {
   // Enter in either field logs in.
   [emailEl, passEl].forEach((el) =>
     on(el, "keydown", (e) => {
-      if (e.key === "Enter" && btnLogin && !btnLogin.disabled) btnLogin.click();
+      const go = signupMode ? btnSignup : btnLogin;
+      if (e.key === "Enter" && go && !go.disabled) go.click();
     })
   );
 

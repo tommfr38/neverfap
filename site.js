@@ -9,6 +9,8 @@
 //     referring site's domain. Never a user id, query string or anything typed.
 //  4. Mobile CTA: a sticky button while the sign-up form is off screen. Any
 //     [data-nf-cta] element jumps to the form.
+//  5. Legal pages: shows the privacy / terms text in the visitor's language,
+//     with a notice that translations aren't by a licensed translator.
 (function () {
   var CONSENT_KEY = "nf_consent"; // "granted" | "denied"
   var CONTACT = "neverfap@tommfr38.com";
@@ -162,8 +164,69 @@
     }
   });
 
+  // 5. Legal pages: show the article that matches the visitor's language.
+  // The English text is the original. Any other language is a translation and
+  // gets a notice; the notice's button flips to the English original without
+  // changing the saved language.
+  function mountLegalLanguage() {
+    var articles = document.querySelectorAll("[data-legal-lang]");
+    var note = document.getElementById("nfxTranslationNote");
+    var toggle = document.getElementById("nfxToggleEn");
+    if (!articles.length) return;
+
+    var i18n = window.NF_I18N;
+    var forceEnglish = false;
+
+    function have(code) {
+      for (var i = 0; i < articles.length; i++) {
+        if (articles[i].getAttribute("data-legal-lang") === code) return true;
+      }
+      return false;
+    }
+
+    function render() {
+      var lang = i18n && i18n.lang ? i18n.lang() : "en";
+      if (!have(lang)) lang = "en";
+      var shown = forceEnglish ? "en" : lang;
+      for (var i = 0; i < articles.length; i++) {
+        articles[i].hidden = articles[i].getAttribute("data-legal-lang") !== shown;
+      }
+      // Section anchors (#access, #cookies) live on the visible article only.
+      var anchors = document.querySelectorAll("[data-anchor]");
+      for (var j = 0; j < anchors.length; j++) anchors[j].removeAttribute("id");
+      for (var k = 0; k < articles.length; k++) {
+        if (articles[k].hidden) continue;
+        var own = articles[k].querySelectorAll("[data-anchor]");
+        for (var m = 0; m < own.length; m++) own[m].id = own[m].getAttribute("data-anchor");
+      }
+      // The notice stays whenever the visitor's language isn't English.
+      if (note) note.hidden = lang === "en";
+      if (toggle && i18n && i18n.t) {
+        toggle.textContent = i18n.t(forceEnglish ? "legal.showTranslation" : "legal.showEn");
+      }
+    }
+
+    if (toggle) {
+      toggle.addEventListener("click", function () {
+        forceEnglish = !forceEnglish;
+        render();
+      });
+    }
+    if (i18n && i18n.onChange) {
+      i18n.onChange(function () { forceEnglish = false; render(); });
+    }
+    render();
+    if (location.hash) {
+      var target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+      if (target && target.scrollIntoView) target.scrollIntoView();
+    }
+    // i18n applies its data-i18n texts on DOMContentLoaded; set the toggle label after that too.
+    if (i18n && i18n.apply) setTimeout(render, 0);
+  }
+
   function boot() {
     mountLegalLinks();
+    mountLegalLanguage();
     mountStickyCta();
     if (!getConsent() && !gpcOn()) openBanner();
     trackPageView();

@@ -17,13 +17,13 @@
     <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
     <link rel="manifest" href="./site.webmanifest" />
-    <link rel="stylesheet" href="./site.css?v=1" />
+    <link rel="stylesheet" href="./site.css?v=4" />
 
     <!-- No maintenance-check.js: this page stays reachable during maintenance
          and has no v2/ twin to swap to. -->
     <script src="./config.js"></script>
-    <script src="./v2/i18n.js?v=7"></script>
-    <script src="./site.js?v=1" defer></script>
+    <script src="./v2/i18n.js?v=10"></script>
+    <script src="./site.js?v=2" defer></script>
   </head>
 
   <body class="nfx-page">
@@ -33,9 +33,16 @@
         NeverFap
       </a>
 
-      <article class="nfx-prose">
+      <div class="nfx-lang-bar"><div data-nf-lang data-nf-lang-class="nfx-select"></div></div>
+
+      <div id="nfxTranslationNote" class="nfx-box" role="note" hidden>
+        <p data-i18n="legal.warn">This page is a translation of the English original. It was not written by a licensed translator and may contain mistakes. If the translation and the English version differ, the English version applies.</p>
+        <p><button type="button" class="nfx-btn" id="nfxToggleEn" data-i18n="legal.showEn">Read the English version</button></p>
+      </div>
+
+      <article class="nfx-prose" lang="en" data-legal-lang="en">
         <h1>Terms of Service</h1>
-        <p class="nfx-updated">Last updated: November 1, 2026</p>
+        <p class="nfx-updated">Last updated: November 29, 2026</p>
 
         <h2>1. About these Terms</h2>
         <p>These Terms apply to NeverFap at neverfap.tommfr38.com (the "Service"), provided by Tomm, based in Hungary ("we"). Contact: <a href="mailto:neverfap@tommfr38.com">neverfap@tommfr38.com</a>. By creating an account or using the Service, you agree to these Terms. Our <a href="./privacy.html">Privacy Policy</a> explains how we handle your data.</p>
@@ -55,7 +62,7 @@
           <li>Give a real email address that you control. We need it for login and for account help.</li>
           <li>Keep your password safe, and don't share your account.</li>
           <li>Tell us quickly if you think someone else has accessed your account.</li>
-          <li>You can delete your account at any time through <a href="./delete.html">Delete my account</a>.</li>
+          <li>You can delete your account at any time through <a href="./delete.html">Delete my account</a>. Deletion becomes permanent after 30 days, and you can cancel it by logging in before then, or delete the account immediately. Once an account is deleted, its data can't be restored.</li>
         </ul>
 
         <h2>5. Acceptable use</h2>
@@ -95,6 +102,262 @@
 
         <h2>14. Other terms</h2>
         <p>If part of these Terms turns out to be invalid, the rest still applies. If we don't enforce something right away, we haven't given up the right to do so later. You may not transfer your rights under these Terms. We may transfer ours to someone who takes over the Service, as long as your rights aren't reduced.</p>
+      </article>
+
+      <article class="nfx-prose" lang="de" data-legal-lang="de" hidden>
+        <h1>Nutzungsbedingungen</h1>
+        <p class="nfx-updated">Zuletzt aktualisiert: 29. November 2026</p>
+
+        <h2>1. Über diese Bedingungen</h2>
+        <p>Diese Bedingungen gelten für NeverFap unter neverfap.tommfr38.com (der „Dienst“), angeboten von Tomm mit Sitz in Ungarn („wir“). Kontakt: <a href="mailto:neverfap@tommfr38.com">neverfap@tommfr38.com</a>. Mit dem Erstellen eines Kontos oder der Nutzung des Dienstes stimmst du diesen Bedingungen zu. Unsere <a href="./privacy.html">Datenschutzerklärung</a> erklärt, wie wir mit deinen Daten umgehen.</p>
+
+        <h2>2. Was NeverFap ist</h2>
+        <p>NeverFap ist eine kostenlose Web-App, die dir hilft, mit Pornografie aufzuhören. Sie verfolgt deine Serie, lässt eine virtuelle Flamme wachsen, bietet dir Hilfen für schwere Momente und lässt dich ein privates Tagebuch führen.</p>
+
+        <div class="nfx-box">
+          <p><strong>NeverFap ist keine medizinische oder psychologische Behandlung.</strong> Es ist ein Selbsthilfe-Werkzeug. Es stellt keine Diagnosen, behandelt nichts und ersetzt keine Ärztin, keinen Therapeuten und keine Beratung. Wenn du Schwierigkeiten hast, sprich bitte mit einer Fachperson. Wenn du in einer Krise bist oder dir etwas antun könntest, ruf sofort den Notruf deines Landes an (112 in der EU).</p>
+        </div>
+
+        <h2>3. Wer es nutzen darf</h2>
+        <p>Du musst mindestens 18 Jahre alt sein. Mit der Registrierung bestätigst du das.</p>
+
+        <h2>4. Dein Konto</h2>
+        <ul>
+          <li>Gib eine echte E-Mail-Adresse an, die du kontrollierst. Wir brauchen sie für die Anmeldung und für Hilfe zum Konto.</li>
+          <li>Halte dein Passwort geheim und gib dein Konto nicht weiter.</li>
+          <li>Sag uns schnell Bescheid, wenn du glaubst, dass jemand anderes auf dein Konto zugegriffen hat.</li>
+          <li>Du kannst dein Konto jederzeit über <a href="./delete.html">Mein Konto löschen</a> löschen. Die Löschung wird nach 30 Tagen endgültig. Du kannst sie vorher durch Anmelden abbrechen oder das Konto sofort löschen. Ist ein Konto gelöscht, lassen sich seine Daten nicht wiederherstellen.</li>
+        </ul>
+
+        <h2>5. Zulässige Nutzung</h2>
+        <p>Bitte nicht:</p>
+        <ul>
+          <li>den Dienst für etwas Illegales nutzen;</li>
+          <li>versuchen, auf das Konto oder die Daten einer anderen Person zuzugreifen;</li>
+          <li>den Dienst angreifen, überlasten oder seine Sicherheit umgehen;</li>
+          <li>Registrierungen automatisieren oder den Dienst auslesen;</li>
+          <li>den Dienst kopieren oder weiterverkaufen, außer das Gesetz erlaubt es trotz dieser Regel.</li>
+        </ul>
+
+        <h2>6. Deine Inhalte</h2>
+        <p>Was du in dein Tagebuch schreibst, bleibt deins. Du erlaubst uns, es nur so weit zu speichern und dir wieder anzuzeigen, wie es für den Betrieb des Dienstes nötig ist. Tagebucheinträge werden nicht veröffentlicht oder anderen Nutzern gezeigt, und wir prüfen sie nicht.</p>
+
+        <h2>7. Unsere Inhalte</h2>
+        <p>Name, Design und Code von NeverFap gehören uns. Wir räumen dir ein persönliches, nicht ausschließliches, nicht übertragbares Recht ein, den Dienst nach diesen Bedingungen zu nutzen. Wenn du uns Feedback schickst, dürfen wir es frei verwenden.</p>
+
+        <h2>8. Ein kostenloser Dienst, der sich ändern kann</h2>
+        <p>Der Dienst ist kostenlos. Wir dürfen Funktionen ändern, pausieren oder einstellen, und die Website kann für Wartungsarbeiten offline sein. Bitte bewahre eine eigene Kopie von allem auf, was du nicht verlieren willst. Wenn wir den Dienst dauerhaft einstellen wollen, versuchen wir, dir angemessen früh Bescheid zu geben, damit du dein Tagebuch sichern kannst.</p>
+
+        <h2>9. Keine Garantien</h2>
+        <p>Soweit das Gesetz es zulässt, wird der Dienst „wie besehen“ und „wie verfügbar“ bereitgestellt. Wir können nicht versprechen, dass er immer funktioniert, fehlerfrei ist oder dir zu einem bestimmten Ergebnis verhilft.</p>
+
+        <h2>10. Haftung</h2>
+        <p>Soweit das Gesetz es zulässt, haften wir nicht für mittelbare Schäden oder Folgeschäden oder für Datenverlust, und unsere Gesamthaftung für diesen kostenlosen Dienst ist auf 50 EUR begrenzt.</p>
+        <p>Nichts in diesen Bedingungen beschränkt die Haftung für Tod oder Körperverletzung, für vorsätzliche oder grob fahrlässige Schäden, für Betrug oder für alles andere, was sich rechtlich nicht beschränken lässt. Nichts hier berührt deine unverzichtbaren Verbraucherrechte, einschließlich der gesetzlichen Gewährleistung für digitale Dienste nach EU-Recht, wo sie gilt.</p>
+
+        <h2>11. Beendigung deiner Nutzung</h2>
+        <p>Du kannst den Dienst jederzeit nicht mehr nutzen. Wir dürfen ein Konto nach einem schwerwiegenden Verstoß gegen diese Bedingungen sperren oder schließen, oder wenn das Gesetz es verlangt. Wo wir es vernünftigerweise können, sagen wir dir vorher, warum, und geben dir Gelegenheit zur Stellungnahme.</p>
+
+        <h2>12. Anwendbares Recht und Streitigkeiten</h2>
+        <p>Auf diese Bedingungen findet ungarisches Recht Anwendung. Wenn du Verbraucher bist, behältst du außerdem die zwingenden Schutzvorschriften des Landes, in dem du wohnst, und kannst vor deinen örtlichen Gerichten klagen. Bitte schreib uns zuerst, denn die meisten Probleme lassen sich so lösen. Verbraucher in Ungarn können sich außerdem an die Schlichtungsstelle (békéltető testület) ihres Komitats oder von Budapest wenden.</p>
+
+        <h2>13. Änderungen dieser Bedingungen</h2>
+        <p>Wenn wir diese Bedingungen ändern, aktualisieren wir das Datum oben. Bei wesentlichen Änderungen informieren wir dich in der App, bevor sie in Kraft treten. Wenn du mit einer Änderung nicht einverstanden bist, kannst du den Dienst nicht mehr nutzen und dein Konto löschen.</p>
+
+        <h2>14. Sonstiges</h2>
+        <p>Wenn ein Teil dieser Bedingungen unwirksam ist, gilt der Rest weiter. Wenn wir etwas nicht sofort durchsetzen, haben wir das Recht dazu nicht aufgegeben. Du darfst deine Rechte aus diesen Bedingungen nicht übertragen. Wir dürfen unsere auf jemanden übertragen, der den Dienst übernimmt, solange deine Rechte dadurch nicht geschmälert werden.</p>
+      </article>
+
+      <article class="nfx-prose" lang="es" data-legal-lang="es" hidden>
+        <h1>Términos del servicio</h1>
+        <p class="nfx-updated">Última actualización: 29 de noviembre de 2026</p>
+
+        <h2>1. Sobre estos Términos</h2>
+        <p>Estos Términos se aplican a NeverFap en neverfap.tommfr38.com (el «Servicio»), ofrecido por Tomm, con sede en Hungría («nosotros»). Contacto: <a href="mailto:neverfap@tommfr38.com">neverfap@tommfr38.com</a>. Al crear una cuenta o usar el Servicio, aceptas estos Términos. Nuestra <a href="./privacy.html">Política de privacidad</a> explica cómo tratamos tus datos.</p>
+
+        <h2>2. Qué es NeverFap</h2>
+        <p>NeverFap es una app web gratuita que te ayuda a dejar la pornografía. Registra tu racha, hace crecer una llama virtual, te da herramientas para los momentos difíciles y te permite llevar un diario privado.</p>
+
+        <div class="nfx-box">
+          <p><strong>NeverFap no es atención médica ni de salud mental.</strong> Es una herramienta de autoayuda. No diagnostica ni trata nada, y no sustituye a un médico, terapeuta o consejero. Si estás pasando por un mal momento, habla con un profesional. Si estás en una crisis o podrías hacerte daño, llama enseguida al número de emergencias de tu país (112 en la UE).</p>
+        </div>
+
+        <h2>3. Quién puede usarlo</h2>
+        <p>Debes tener al menos 18 años. Al registrarte confirmas que los tienes.</p>
+
+        <h2>4. Tu cuenta</h2>
+        <ul>
+          <li>Indica un correo electrónico real que controles. Lo necesitamos para iniciar sesión y para ayudarte con la cuenta.</li>
+          <li>Guarda bien tu contraseña y no compartas tu cuenta.</li>
+          <li>Avísanos enseguida si crees que otra persona ha accedido a tu cuenta.</li>
+          <li>Puedes eliminar tu cuenta en cualquier momento desde <a href="./delete.html">Eliminar mi cuenta</a>. La eliminación pasa a ser permanente a los 30 días; antes puedes cancelarla iniciando sesión o eliminar la cuenta de inmediato. Una vez eliminada una cuenta, sus datos no se pueden recuperar.</li>
+        </ul>
+
+        <h2>5. Uso aceptable</h2>
+        <p>Por favor, no:</p>
+        <ul>
+          <li>uses el Servicio para nada ilegal;</li>
+          <li>intentes acceder a la cuenta o a los datos de otra persona;</li>
+          <li>ataques o sobrecargues el Servicio, ni intentes saltarte su seguridad;</li>
+          <li>automatices registros ni extraigas datos del Servicio;</li>
+          <li>copies o revendas el Servicio, salvo cuando la ley lo permita a pesar de esta norma.</li>
+        </ul>
+
+        <h2>6. Tu contenido</h2>
+        <p>Lo que escribes en tu diario sigue siendo tuyo. Nos permites almacenarlo y mostrártelo solo en la medida necesaria para prestar el Servicio. Las entradas del diario no se publican ni se muestran a otros usuarios, y no las revisamos.</p>
+
+        <h2>7. Nuestro contenido</h2>
+        <p>El nombre, el diseño y el código de NeverFap nos pertenecen. Te concedemos un derecho personal, no exclusivo e intransferible para usar el Servicio conforme a estos Términos. Si nos envías comentarios, podemos usarlos libremente.</p>
+
+        <h2>8. Un servicio gratuito que puede cambiar</h2>
+        <p>El Servicio es gratuito. Podemos cambiar, pausar o retirar funciones, y el sitio puede quedar fuera de línea por mantenimiento. Guarda tu propia copia de todo lo que no puedas permitirte perder. Si planeamos cerrar el Servicio definitivamente, intentaremos avisarte con antelación razonable para que puedas guardar tu diario.</p>
+
+        <h2>9. Sin garantías</h2>
+        <p>En la medida en que la ley lo permita, el Servicio se ofrece «tal cual» y «según disponibilidad». No podemos prometer que funcione siempre, que esté libre de errores ni que te ayude a lograr un resultado concreto.</p>
+
+        <h2>10. Responsabilidad</h2>
+        <p>En la medida en que la ley lo permita, no somos responsables de pérdidas indirectas o consecuentes ni de la pérdida de datos, y nuestra responsabilidad total por este Servicio gratuito se limita a 50 EUR.</p>
+        <p>Nada en estos Términos limita la responsabilidad por muerte o lesiones personales, por daños intencionados o por negligencia grave, por fraude ni por nada que no pueda limitarse legalmente. Nada de lo aquí dicho afecta a los derechos irrenunciables que tienes como consumidor, incluida la garantía legal de los servicios digitales según el Derecho de la UE cuando sea aplicable.</p>
+
+        <h2>11. Terminar tu uso</h2>
+        <p>Puedes dejar de usar el Servicio en cualquier momento. Podemos suspender o cerrar una cuenta tras un incumplimiento grave de estos Términos o si la ley lo exige. Cuando razonablemente podamos, te diremos antes el motivo y te daremos la oportunidad de responder.</p>
+
+        <h2>12. Ley aplicable y disputas</h2>
+        <p>A estos Términos se aplica la ley húngara. Si eres consumidor, conservas además las protecciones obligatorias del país en el que vives y puedes reclamar ante tus tribunales locales. Escríbenos primero, ya que la mayoría de los problemas se pueden resolver así. Los consumidores en Hungría también pueden acudir a la junta de conciliación (békéltető testület) de su condado o de Budapest.</p>
+
+        <h2>13. Cambios en estos Términos</h2>
+        <p>Si cambiamos estos Términos, actualizaremos la fecha de arriba. En caso de cambios importantes te avisaremos en la app antes de que entren en vigor. Si no estás de acuerdo con un cambio, puedes dejar de usar el Servicio y eliminar tu cuenta.</p>
+
+        <h2>14. Otras condiciones</h2>
+        <p>Si alguna parte de estos Términos resulta inválida, el resto sigue siendo aplicable. Si no hacemos valer algo de inmediato, no renunciamos a hacerlo más adelante. No puedes transferir tus derechos derivados de estos Términos. Nosotros podemos transferir los nuestros a quien asuma el Servicio, siempre que tus derechos no se reduzcan.</p>
+      </article>
+
+      <article class="nfx-prose" lang="fr" data-legal-lang="fr" hidden>
+        <h1>Conditions d'utilisation</h1>
+        <p class="nfx-updated">Dernière mise à jour : 29 novembre 2026</p>
+
+        <h2>1. À propos de ces Conditions</h2>
+        <p>Ces Conditions s'appliquent à NeverFap sur neverfap.tommfr38.com (le « Service »), fourni par Tomm, basé en Hongrie (« nous »). Contact : <a href="mailto:neverfap@tommfr38.com">neverfap@tommfr38.com</a>. En créant un compte ou en utilisant le Service, tu acceptes ces Conditions. Notre <a href="./privacy.html">Politique de confidentialité</a> explique comment nous traitons tes données.</p>
+
+        <h2>2. Ce qu'est NeverFap</h2>
+        <p>NeverFap est une appli web gratuite qui t'aide à arrêter la pornographie. Elle suit ta série, fait grandir une flamme virtuelle, te donne des outils pour les moments difficiles et te permet de tenir un journal privé.</p>
+
+        <div class="nfx-box">
+          <p><strong>NeverFap n'est pas un soin médical ou de santé mentale.</strong> C'est un outil d'entraide. Il ne pose aucun diagnostic, ne traite rien et ne remplace ni un médecin, ni un thérapeute, ni un conseiller. Si tu es en difficulté, parle-en à un professionnel. Si tu es en crise ou si tu risques de te faire du mal, appelle tout de suite le numéro d'urgence de ton pays (112 dans l'UE).</p>
+        </div>
+
+        <h2>3. Qui peut l'utiliser</h2>
+        <p>Tu dois avoir au moins 18 ans. En t'inscrivant, tu confirmes que c'est le cas.</p>
+
+        <h2>4. Ton compte</h2>
+        <ul>
+          <li>Indique une vraie adresse e-mail que tu contrôles. Nous en avons besoin pour la connexion et pour t'aider avec ton compte.</li>
+          <li>Garde ton mot de passe en sécurité et ne partage pas ton compte.</li>
+          <li>Préviens-nous vite si tu penses que quelqu'un d'autre a accédé à ton compte.</li>
+          <li>Tu peux supprimer ton compte à tout moment via <a href="./delete.html">Supprimer mon compte</a>. La suppression devient définitive au bout de 30 jours ; avant, tu peux l'annuler en te connectant ou supprimer le compte immédiatement. Une fois un compte supprimé, ses données ne peuvent pas être restaurées.</li>
+        </ul>
+
+        <h2>5. Utilisation acceptable</h2>
+        <p>Merci de ne pas :</p>
+        <ul>
+          <li>utiliser le Service pour quoi que ce soit d'illégal ;</li>
+          <li>essayer d'accéder au compte ou aux données d'une autre personne ;</li>
+          <li>attaquer ou surcharger le Service, ni essayer de contourner sa sécurité ;</li>
+          <li>automatiser des inscriptions ou aspirer le contenu du Service ;</li>
+          <li>copier ou revendre le Service, sauf là où la loi l'autorise malgré cette règle.</li>
+        </ul>
+
+        <h2>6. Ton contenu</h2>
+        <p>Ce que tu écris dans ton journal reste à toi. Tu nous autorises à le stocker et à te le réafficher uniquement dans la mesure nécessaire au fonctionnement du Service. Les entrées du journal ne sont ni publiées ni montrées aux autres utilisateurs, et nous ne les examinons pas.</p>
+
+        <h2>7. Notre contenu</h2>
+        <p>Le nom, le design et le code de NeverFap nous appartiennent. Nous t'accordons un droit personnel, non exclusif et non transférable d'utiliser le Service selon ces Conditions. Si tu nous envoies des retours, nous pouvons les utiliser librement.</p>
+
+        <h2>8. Un service gratuit qui peut changer</h2>
+        <p>Le Service est gratuit. Nous pouvons modifier, suspendre ou arrêter des fonctionnalités, et le site peut être hors ligne pour maintenance. Garde ta propre copie de tout ce que tu ne peux pas te permettre de perdre. Si nous prévoyons d'arrêter définitivement le Service, nous essaierons de te prévenir avec un préavis raisonnable pour que tu puisses sauvegarder ton journal.</p>
+
+        <h2>9. Aucune garantie</h2>
+        <p>Dans la mesure permise par la loi, le Service est fourni « tel quel » et « selon disponibilité ». Nous ne pouvons pas promettre qu'il fonctionnera toujours, qu'il sera sans erreur ou qu'il t'aidera à atteindre un résultat particulier.</p>
+
+        <h2>10. Responsabilité</h2>
+        <p>Dans la mesure permise par la loi, nous ne sommes pas responsables des pertes indirectes ou consécutives, ni de la perte de données, et notre responsabilité totale pour ce Service gratuit est limitée à 50 EUR.</p>
+        <p>Rien dans ces Conditions ne limite la responsabilité en cas de décès ou de dommage corporel, de préjudice intentionnel ou résultant d'une faute lourde, de fraude, ni pour tout ce qui ne peut légalement être limité. Rien ici n'affecte les droits irrévocables dont tu disposes en tant que consommateur, y compris la garantie légale applicable aux services numériques en vertu du droit de l'UE lorsqu'elle s'applique.</p>
+
+        <h2>11. Fin de ton utilisation</h2>
+        <p>Tu peux cesser d'utiliser le Service à tout moment. Nous pouvons suspendre ou fermer un compte après une violation grave de ces Conditions, ou si la loi l'exige. Lorsque nous le pouvons raisonnablement, nous t'en dirons d'abord la raison et te laisserons la possibilité de répondre.</p>
+
+        <h2>12. Droit applicable et litiges</h2>
+        <p>Le droit hongrois s'applique à ces Conditions. Si tu es consommateur, tu conserves aussi les protections impératives du pays où tu vis et tu peux saisir les tribunaux de ton lieu de résidence. Écris-nous d'abord, car la plupart des problèmes se règlent ainsi. Les consommateurs en Hongrie peuvent aussi s'adresser à la commission de conciliation (békéltető testület) de leur comté ou de Budapest.</p>
+
+        <h2>13. Modifications de ces Conditions</h2>
+        <p>Si nous modifions ces Conditions, nous mettrons à jour la date en haut. Pour les changements importants, nous te le dirons dans l'appli avant leur entrée en vigueur. Si tu n'es pas d'accord avec un changement, tu peux cesser d'utiliser le Service et supprimer ton compte.</p>
+
+        <h2>14. Autres dispositions</h2>
+        <p>Si une partie de ces Conditions s'avère invalide, le reste continue de s'appliquer. Si nous ne faisons pas valoir quelque chose tout de suite, nous ne renonçons pas à le faire plus tard. Tu ne peux pas transférer tes droits découlant de ces Conditions. Nous pouvons transférer les nôtres à quiconque reprend le Service, tant que tes droits ne sont pas réduits.</p>
+      </article>
+
+      <article class="nfx-prose" lang="hu" data-legal-lang="hu" hidden>
+        <h1>Felhasználási feltételek</h1>
+        <p class="nfx-updated">Utolsó frissítés: 2026. november 29.</p>
+
+        <h2>1. Ezekről a Feltételekről</h2>
+        <p>Ezek a Feltételek a NeverFapra vonatkoznak a neverfap.tommfr38.com címen (a „Szolgáltatás”), amelyet Tomm nyújt Magyarországról („mi”). Kapcsolat: <a href="mailto:neverfap@tommfr38.com">neverfap@tommfr38.com</a>. Fiók létrehozásával vagy a Szolgáltatás használatával elfogadod ezeket a Feltételeket. Az <a href="./privacy.html">Adatvédelmi tájékoztatónk</a> elmagyarázza, hogyan kezeljük az adataidat.</p>
+
+        <h2>2. Mi a NeverFap</h2>
+        <p>A NeverFap egy ingyenes webalkalmazás, amely segít abbahagyni a pornót. Követi a sorozatodat, egy virtuális lángot növeszt, eszközöket ad a nehéz pillanatokra, és privát naplót vezethetsz benne.</p>
+
+        <div class="nfx-box">
+          <p><strong>A NeverFap nem orvosi vagy mentális egészségügyi ellátás.</strong> Önsegítő eszköz. Nem diagnosztizál és nem kezel semmit, és nem helyettesíti az orvost, terapeutát vagy tanácsadót. Ha nehézségeid vannak, kérjük, beszélj szakemberrel. Ha válságban vagy, vagy árthatsz magadnak, azonnal hívd az országod segélyhívó számát (112 az EU-ban).</p>
+        </div>
+
+        <h2>3. Ki használhatja</h2>
+        <p>Legalább 18 évesnek kell lenned. A regisztrációval megerősíted, hogy az vagy.</p>
+
+        <h2>4. A fiókod</h2>
+        <ul>
+          <li>Valódi, általad használt e-mail-címet adj meg. A bejelentkezéshez és a fiókkal kapcsolatos segítséghez szükségünk van rá.</li>
+          <li>Őrizd biztonságban a jelszavadat, és ne oszd meg a fiókodat.</li>
+          <li>Jelezd gyorsan, ha úgy gondolod, hogy valaki más hozzáfért a fiókodhoz.</li>
+          <li>A fiókodat bármikor törölheted a <a href="./delete.html">Fiókom törlése</a> oldalon. A törlés 30 nap után válik véglegessé; addig bejelentkezéssel visszavonhatod, vagy a fiókot azonnal törölheted. A törölt fiók adatai nem állíthatók vissza.</li>
+        </ul>
+
+        <h2>5. Elfogadható használat</h2>
+        <p>Kérjük, ne:</p>
+        <ul>
+          <li>használd a Szolgáltatást semmilyen jogellenes célra;</li>
+          <li>próbálj hozzáférni más személy fiókjához vagy adataihoz;</li>
+          <li>támadd vagy terheld túl a Szolgáltatást, és ne próbáld megkerülni a biztonságát;</li>
+          <li>automatizálj regisztrációkat, és ne tölts le tömegesen adatot a Szolgáltatásból;</li>
+          <li>másold vagy add tovább a Szolgáltatást, kivéve, ha a jog ezt e szabály ellenére is megengedi.</li>
+        </ul>
+
+        <h2>6. A te tartalmad</h2>
+        <p>Amit a naplódba írsz, az a tiéd marad. Engedélyezed, hogy a Szolgáltatás működtetéséhez szükséges mértékben tároljuk és megjelenítsük neked. A naplóbejegyzéseket nem tesszük közzé, nem mutatjuk meg más felhasználóknak, és nem nézzük át.</p>
+
+        <h2>7. A mi tartalmunk</h2>
+        <p>A NeverFap neve, dizájnja és kódja a miénk. Személyes, nem kizárólagos, át nem ruházható jogot adunk a Szolgáltatás e Feltételek szerinti használatára. Ha visszajelzést küldesz, szabadon felhasználhatjuk.</p>
+
+        <h2>8. Ingyenes szolgáltatás, amely változhat</h2>
+        <p>A Szolgáltatás ingyenes. Megváltoztathatunk, szüneteltethetünk vagy megszüntethetünk funkciókat, és az oldal karbantartás miatt offline lehet. Kérjük, tarts saját másolatot mindenről, amit nem engedhetsz meg magadnak elveszíteni. Ha a Szolgáltatást végleg le akarjuk állítani, megpróbálunk észszerű előzetes értesítést adni, hogy elmenthesd a naplódat.</p>
+
+        <h2>9. Nincs garancia</h2>
+        <p>A jog által megengedett mértékben a Szolgáltatás „adott állapotban” és „elérhetőség szerint” áll rendelkezésre. Nem ígérhetjük, hogy mindig működik, hibamentes lesz, vagy segít bármilyen konkrét eredmény elérésében.</p>
+
+        <h2>10. Felelősség</h2>
+        <p>A jog által megengedett mértékben nem felelünk közvetett vagy következményi károkért, sem adatvesztésért, és az ingyenes Szolgáltatásért vállalt teljes felelősségünk 50 EUR-ra korlátozódik.</p>
+        <p>E Feltételekben semmi nem korlátozza a felelősséget halál vagy személyi sérülés, szándékos vagy súlyosan gondatlan károkozás, csalás miatt, sem semmi másért, ami jogszerűen nem korlátozható. Semmi nem érinti a fogyasztóként megillető, le nem mondható jogaidat, ideértve a digitális szolgáltatásokra vonatkozó uniós jogi jogszabályi jótállást, ahol az alkalmazandó.</p>
+
+        <h2>11. A használat megszűnése</h2>
+        <p>A Szolgáltatás használatát bármikor abbahagyhatod. Felfüggeszthetünk vagy bezárhatunk egy fiókot e Feltételek súlyos megszegése után, vagy ha a jog megköveteli. Ahol észszerűen lehetséges, előbb megmondjuk az okot, és lehetőséget adunk a válaszra.</p>
+
+        <h2>12. Irányadó jog és viták</h2>
+        <p>Ezekre a Feltételekre a magyar jog az irányadó. Ha fogyasztó vagy, megtartod a lakóhelyed szerinti ország kötelező védelmét is, és a helyi bíróságokhoz fordulhatsz. Kérjük, előbb írj nekünk, mert a legtöbb probléma így megoldható. A magyarországi fogyasztók a megyei vagy a budapesti békéltető testülethez is fordulhatnak.</p>
+
+        <h2>13. A Feltételek módosítása</h2>
+        <p>Ha módosítjuk ezeket a Feltételeket, frissítjük a tetején lévő dátumot. Jelentős változásokról a hatálybalépés előtt az alkalmazásban értesítünk. Ha nem értesz egyet egy változással, abbahagyhatod a Szolgáltatás használatát, és törölheted a fiókodat.</p>
+
+        <h2>14. Egyéb rendelkezések</h2>
+        <p>Ha e Feltételek egy része érvénytelennek bizonyul, a többi továbbra is érvényes. Ha valamit nem érvényesítünk azonnal, az nem jelenti, hogy lemondtunk arról, hogy később megtegyük. E Feltételekből eredő jogaidat nem ruházhatod át. A miénket átruházhatjuk arra, aki átveszi a Szolgáltatást, amennyiben ez nem csorbítja a jogaidat.</p>
       </article>
 
       <div data-nf-legal></div>
