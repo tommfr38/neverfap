@@ -64,11 +64,6 @@
     "notfound.pageTitle": "Page not found • NeverFap",
     "notfound.sub": "The link is broken or the page has moved. Your streak is safe.",
     "notfound.cta": "Back to NeverFap",
-    "thanks.pageTitle": "Welcome • NeverFap",
-    "thanks.kicker": "DAY ONE",
-    "thanks.title": "Thank you for starting.",
-    "thanks.sub": "Your account is ready. If we sent you a confirmation email, open its link first, then come back and log in.",
-    "thanks.cta": "Open NeverFap",
 
     "lang.aria": "Language",
 
@@ -439,11 +434,6 @@
     "notfound.pageTitle": "Seite nicht gefunden • NeverFap",
     "notfound.sub": "Der Link ist kaputt oder die Seite wurde verschoben. Deine Serie ist sicher.",
     "notfound.cta": "Zurück zu NeverFap",
-    "thanks.pageTitle": "Willkommen • NeverFap",
-    "thanks.kicker": "TAG EINS",
-    "thanks.title": "Danke, dass du anfängst.",
-    "thanks.sub": "Dein Konto ist bereit. Falls wir dir eine Bestätigungs-E-Mail geschickt haben, öffne zuerst den Link darin und melde dich dann hier an.",
-    "thanks.cta": "NeverFap öffnen",
 
     "lang.aria": "Sprache",
 
@@ -793,11 +783,6 @@
     "notfound.pageTitle": "Página no encontrada • NeverFap",
     "notfound.sub": "El enlace está roto o la página se ha movido. Tu racha está a salvo.",
     "notfound.cta": "Volver a NeverFap",
-    "thanks.pageTitle": "Bienvenido • NeverFap",
-    "thanks.kicker": "DÍA UNO",
-    "thanks.title": "Gracias por empezar.",
-    "thanks.sub": "Tu cuenta está lista. Si te hemos enviado un correo de confirmación, abre primero su enlace y luego vuelve para iniciar sesión.",
-    "thanks.cta": "Abrir NeverFap",
 
     "lang.aria": "Idioma",
 
@@ -1148,11 +1133,6 @@
     "notfound.pageTitle": "Page introuvable • NeverFap",
     "notfound.sub": "Le lien est cassé ou la page a été déplacée. Ta série est en sécurité.",
     "notfound.cta": "Retour à NeverFap",
-    "thanks.pageTitle": "Bienvenue • NeverFap",
-    "thanks.kicker": "JOUR UN",
-    "thanks.title": "Merci de te lancer.",
-    "thanks.sub": "Ton compte est prêt. Si nous t'avons envoyé un e-mail de confirmation, ouvre d'abord son lien, puis reviens te connecter.",
-    "thanks.cta": "Ouvrir NeverFap",
 
     "lang.aria": "Langue",
 
@@ -1502,11 +1482,6 @@
     "notfound.pageTitle": "Az oldal nem található • NeverFap",
     "notfound.sub": "A link hibás, vagy az oldal elköltözött. A sorozatod biztonságban van.",
     "notfound.cta": "Vissza a NeverFaphoz",
-    "thanks.pageTitle": "Üdv • NeverFap",
-    "thanks.kicker": "ELSŐ NAP",
-    "thanks.title": "Köszönjük, hogy belevágsz.",
-    "thanks.sub": "A fiókod készen áll. Ha küldtünk megerősítő e-mailt, előbb nyisd meg a benne lévő linket, aztán gyere vissza és jelentkezz be.",
-    "thanks.cta": "NeverFap megnyitása",
 
     "lang.aria": "Nyelv",
 

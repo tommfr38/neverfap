@@ -1182,7 +1182,8 @@ function getStageInfoRows() {
       if (!authFormValid(email, password, true)) return;
       const { error } = await supa.auth.signUp({ email, password });
       if (error) throw error;
-      window.location.href = "../thank-you.html";
+      // Account created. The auth listener takes over and opens the dashboard.
+      passEl.value = "";
     } catch (e) {
       showAuthError(t("toast.signupFailed", { msg: e.message }));
     } finally {
