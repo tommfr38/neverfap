@@ -1,10 +1,11 @@
 -- Account deletion with a 30-day grace period.
--- NOT applied yet. Review it, then run it in the Supabase SQL editor.
+-- Applied to the NeverFap Supabase project on 2026-11-29.
 --
 -- Flow
 --   1. The user re-enters their login on delete.html, which calls
 --      request_account_deletion(). The account is only marked, not deleted.
---   2. Logging in shows a banner with "Keep my account", which calls
+--   2. Logging in while a deletion is pending redirects to
+--      delete-pending.html, where "Cancel account deletion" calls
 --      cancel_account_deletion().
 --   3. A daily job calls purge_due_account_deletions(), which permanently
 --      removes accounts whose request is 30+ days old.
